@@ -502,7 +502,7 @@
 </section>
 <section id="Show-FITS-Image-in-Firefly">
 <h2>Show FITS Image in Firefly<a class="headerlink" href="#Show-FITS-Image-in-Firefly" title="Link to this heading">#</a></h2>
-<p>Use the <code class="docutils literal notranslate"><span class="pre">show_fits_image</span></code> method of the FireflyClient object to display a FITS image. It can take a local file path, URL, or a file-like object as input via the <code class="docutils literal notranslate"><span class="pre">file_input</span></code> parameter.</p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">show_fits_image</span></code> method of the FireflyClient object to display a FITS image. It can take a local file path, URL (<code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> or <code class="docutils literal notranslate"><span class="pre">s3://</span></code>), or a file-like object as input via the <code class="docutils literal notranslate"><span class="pre">file_input</span></code> parameter.</p>
 <section id="From-a-URL">
 <h3>From a URL<a class="headerlink" href="#From-a-URL" title="Link to this heading">#</a></h3>
 <p>You can specify url of any FITS image. Here we use cutout of a WISE all-sky image of M51 galaxy in W2 band:</p>
@@ -711,7 +711,7 @@
 </section>
 <section id="Show-Table/Catalogs-in-Firefly">
 <h2>Show Table/Catalogs in Firefly<a class="headerlink" href="#Show-Table/Catalogs-in-Firefly" title="Link to this heading">#</a></h2>
-<p>Use the <code class="docutils literal notranslate"><span class="pre">show_table</span></code> method of the FireflyClient object to display a table/catalog. Similar to <code class="docutils literal notranslate"><span class="pre">show_fits_image</span></code>, it can take a local file path, URL, or a file-like object as input via the same <code class="docutils literal notranslate"><span class="pre">file_input</span></code> parameter.</p>
+<p>Use the <code class="docutils literal notranslate"><span class="pre">show_table</span></code> method of the FireflyClient object to display a table/catalog. Similar to <code class="docutils literal notranslate"><span class="pre">show_fits_image</span></code>, it can take a local file path, URL (<code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> or <code class="docutils literal notranslate"><span class="pre">s3://</span></code>), or a file-like object as input via the same <code class="docutils literal notranslate"><span class="pre">file_input</span></code> parameter.</p>
 <p>Here we use a 2MASS catalog (using IRSA VO TAP):</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
@@ -1016,14 +1016,14 @@
 <p>To explore any data file you have at hand without delving into image or table specific options, you can use the <code class="docutils literal notranslate"><span class="pre">show_data</span></code> method of the FireflyClient object.</p>
 <section id="Preview-metadata">
 <h3>Preview metadata<a class="headerlink" href="#Preview-metadata" title="Link to this heading">#</a></h3>
-<p>It’s often useful to preview the metadata of a data file you have no information about. <code class="docutils literal notranslate"><span class="pre">preview_metadata</span></code> parameter allows you to do that:</p>
+<p>It’s often useful to preview the metadata of a data file you have no information about. <code class="docutils literal notranslate"><span class="pre">preview_metadata</span></code> parameter allows you to do that. Here we use a SPHEREx DR1 spectral image from <a class="reference external" href="https://irsa.ipac.caltech.edu/cloud_access/">IRSA’s cloud data</a>, which is ~62 MB so it may take a while to load:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spherex_l2_url</span> <span class="o">=</span> <span class="s1">'https://irsa.ipac.caltech.edu/ibe/data/spherex/qr/level2/2025W19_2B/l2b-v11-2025-163/6/level2_2025W19_2B_0336_3D6_spx_l2b-v11-2025-163.fits'</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spherex_l2_s3_url</span> <span class="o">=</span> <span class="s1">'s3://nasa-irsa-spherex/dr1/level2/2025W19_1B/l2b-v27-2026-197/6/level2_2025W19_1B_0146_3D6_spx_l2b-v27-2026-197.fits'</span>
 
-<span class="n">fc</span><span class="o">.</span><span class="n">show_data</span><span class="p">(</span><span class="n">spherex_l2_url</span><span class="p">,</span> <span class="n">preview_metadata</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># first argument can also be a local file path or file-like object</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">show_data</span><span class="p">(</span><span class="n">spherex_l2_s3_url</span><span class="p">,</span> <span class="n">preview_metadata</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># first argument can also be an http(s) URL, local file path or file-like object</span>
 </pre></div>
 </div>
 </div>

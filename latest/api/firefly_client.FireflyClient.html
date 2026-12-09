@@ -1149,9 +1149,16 @@ Normally this method will be called without any parameters.</p>
 <section id="id27">
 <h3>Parameters<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
 <dl>
-<dt>file_input<span class="classifier"><cite>str</cite> or <cite>file-like object</cite></span></dt><dd><p>The input file to show. It can be a local file path, a URL to a
-remote file, name of a file on the server (return value of
-<cite>upload_file()</cite>), or a file-like object (such as an open IO stream).</p>
+<dt>file_input<span class="classifier"><cite>str</cite> or <cite>file-like object</cite></span></dt><dd><p>The input file to show. It can be a local file path, a URL of a
+remote file (<code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> or <code class="docutils literal notranslate"><span class="pre">s3://</span></code>), name of a file on the
+server (return value of <cite>upload_file()</cite>), or a file-like object
+(such as an open IO stream).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Remote files are retrieved by the Firefly server, and
+<code class="docutils literal notranslate"><span class="pre">s3://</span></code> URLs are accessed anonymously, so they must point
+to publicly readable objects.</p>
+</div>
 </dd>
 </dl>
 </section>
@@ -1162,7 +1169,7 @@ remote file, name of a file on the server (return value of
 have one of the following keys:</p>
 <ul class="simple">
 <li><p>‘fileOnServer’: <cite>str</cite> (server file reference for the uploaded file/stream)</p></li>
-<li><p>‘url’: <cite>str</cite> (for a remote file)</p></li>
+<li><p>‘url’: <cite>str</cite> (for a remote file URL)</p></li>
 </ul>
 </dd>
 </dl>
@@ -1904,9 +1911,16 @@ the cell id of the cell which contains the chart.</p>
 <section id="id76">
 <h3>Parameters<a class="headerlink" href="#id76" title="Link to this heading">#</a></h3>
 <dl>
-<dt>file_input<span class="classifier"><cite>str</cite> or <cite>file-like object</cite></span></dt><dd><p>The input file to show. It can be a local file path, a URL to a
-remote file, name of a file on the server (return value of
-<cite>upload_file()</cite>), or a file-like object (such as an open IO stream).</p>
+<dt>file_input<span class="classifier"><cite>str</cite> or <cite>file-like object</cite></span></dt><dd><p>The input file to show. It can be a local file path, a URL of a
+remote file (<code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> or <code class="docutils literal notranslate"><span class="pre">s3://</span></code>), name of a file on the
+server (return value of <cite>upload_file()</cite>), or a file-like object
+(such as an open IO stream).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Remote files are retrieved by the Firefly server, and
+<code class="docutils literal notranslate"><span class="pre">s3://</span></code> URLs are accessed anonymously, so they must point
+to publicly readable objects.</p>
+</div>
 </dd>
 <dt>preview_metadata<span class="classifier"><cite>bool</cite>, optional</span></dt><dd><p>If True, preview the metadata of the file before loading the data.
 This allows you to select FITS extensions, table columns, etc. and 
@@ -1966,9 +1980,16 @@ to display only a particular image extension from the file.</p>
 <section id="id79">
 <h3>Parameters<a class="headerlink" href="#id79" title="Link to this heading">#</a></h3>
 <dl>
-<dt>file_input<span class="classifier"><cite>str</cite> or <cite>file-like object</cite>, optional</span></dt><dd><p>The input file to show. It can be a local file path, a URL to a
-remote file, name of a file on the server (return value of
-<cite>upload_file()</cite>), or a file-like object (such as an open IO stream).</p>
+<dt>file_input<span class="classifier"><cite>str</cite> or <cite>file-like object</cite>, optional</span></dt><dd><p>The input file to show. It can be a local file path, a URL of a
+remote file (<code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> or <code class="docutils literal notranslate"><span class="pre">s3://</span></code>), name of a file on the
+server (return value of <cite>upload_file()</cite>), or a file-like object
+(such as an open IO stream).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Remote files are retrieved by the Firefly server, and
+<code class="docutils literal notranslate"><span class="pre">s3://</span></code> URLs are accessed anonymously, so they must point
+to publicly readable objects.</p>
+</div>
 </dd>
 <dt>file_on_server<span class="classifier"><cite>str</cite>, optional</span></dt><dd><p>The is the name of the file on the server.
 If you use <cite>upload_file()</cite>, then it is the return value of the method. Otherwise it is a file that
@@ -2178,9 +2199,16 @@ description of <cite>show_hips</cite>.</p>
 <section id="id95">
 <h3>Parameters<a class="headerlink" href="#id95" title="Link to this heading">#</a></h3>
 <dl>
-<dt>file_input<span class="classifier"><cite>str</cite> or <cite>file-like object</cite>, optional</span></dt><dd><p>The input file to show. It can be a local file path, a URL to a
-remote file, name of a file on the server (return value of
-<cite>upload_file()</cite>), or a file-like object (such as an open IO stream).</p>
+<dt>file_input<span class="classifier"><cite>str</cite> or <cite>file-like object</cite>, optional</span></dt><dd><p>The input file to show. It can be a local file path, a URL of a
+remote file (<code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> or <code class="docutils literal notranslate"><span class="pre">s3://</span></code>), name of a file on the
+server (return value of <cite>upload_file()</cite>), or a file-like object
+(such as an open IO stream).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Remote files are retrieved by the Firefly server, and
+<code class="docutils literal notranslate"><span class="pre">s3://</span></code> URLs are accessed anonymously, so they must point
+to publicly readable objects.</p>
+</div>
 </dd>
 <dt>file_on_server<span class="classifier"><cite>str</cite>, optional</span></dt><dd><p>The name of the file on the server.
 If you use <cite>upload_file()</cite>, then it is the return value of the method. Otherwise it is a file that
