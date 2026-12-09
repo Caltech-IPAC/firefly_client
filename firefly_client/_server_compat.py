@@ -3,6 +3,7 @@
 # breaks client functionality without it. Behavioral improvements don't count.
 #
 # Recent PR dependency log — explaining the dependency and whether it is an API break:
+#   firefly_client#83 → firefly#2079 (2027.1): show_table() with s3:// needs S3 download fix    [still works without it]
 #   firefly_client#79 → firefly#1936 (2026.1): _confirm_version() needs version endpoint        [still works without it]
 #   firefly_client#78 → firefly#1910 (2026.1): show_xyplot/chart() needs activating chart view  [still works without it]
 #   firefly_client#75 → firefly#1825 (2025.4): show_data() needs external upload action         [fails without it] ← CURRENT

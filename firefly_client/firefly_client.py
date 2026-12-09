@@ -45,6 +45,9 @@ __docformat__ = 'restructuredtext'
 _def_html_file = Env.find_default_firefly_html()
 _default_url = Env.find_default_firefly_url()
 
+# Remote file URLs that are passed through to the Firefly server for retrieval
+_REMOTE_URL_RE = re.compile(r'^(https?|s3)://', re.IGNORECASE)
+
 BROWSER = 'browser'
 LAB = 'lab'
 UNKNOWN = 'UNKNOWN'
@@ -688,9 +691,14 @@ class FireflyClient:
         Parameters
         ----------
         file_input : `str` or `file-like object`
-            The input file to show. It can be a local file path, a URL to a
-            remote file, name of a file on the server (return value of
-            `upload_file()`), or a file-like object (such as an open IO stream).
+            The input file to show. It can be a local file path, a URL of a
+            remote file (``http(s)://`` or ``s3://``), name of a file on the
+            server (return value of `upload_file()`), or a file-like object
+            (such as an open IO stream).
+
+            .. note:: Remote files are retrieved by the Firefly server, and
+                      ``s3://`` URLs are accessed anonymously, so they must point
+                      to publicly readable objects.
         
         Returns
         -------
@@ -699,14 +707,14 @@ class FireflyClient:
             have one of the following keys:
             
             - 'fileOnServer': `str` (server file reference for the uploaded file/stream)
-            - 'url': `str` (for a remote file)
+            - 'url': `str` (for a remote file URL)
         """
         if isinstance(file_input, str):
             if file_input.startswith('${'): # already a server file reference
                 return {'fileOnServer': file_input}
             elif os.path.isfile(file_input): # local file path
                 return {'fileOnServer': self.upload_file(file_input)}
-            elif re.match(r'^https?://', file_input): # remote file url
+            elif _REMOTE_URL_RE.match(file_input): # remote file url (http(s):// or s3://)
                 return {'url': file_input}
         elif isinstance(file_input, io.IOBase) and hasattr(file_input, 'seek'): # file-like object
             return {'fileOnServer': self.upload_data(file_input, 'UNKNOWN')}
@@ -718,7 +726,7 @@ class FireflyClient:
         if isinstance(file_input, str):
             if os.path.isfile(file_input):
                 return os.path.basename(file_input)
-            elif re.match(r'^https?://', file_input):
+            elif _REMOTE_URL_RE.match(file_input):
                 url_basename = os.path.basename(file_input.split('?', 1)[0]) # remove query parameters
                 _, ext = os.path.splitext(url_basename)
                 return url_basename if ext else None
@@ -830,9 +838,14 @@ class FireflyClient:
         Parameters
         ----------
         file_input : `str` or `file-like object`
-            The input file to show. It can be a local file path, a URL to a
-            remote file, name of a file on the server (return value of
-            `upload_file()`), or a file-like object (such as an open IO stream).
+            The input file to show. It can be a local file path, a URL of a
+            remote file (``http(s)://`` or ``s3://``), name of a file on the
+            server (return value of `upload_file()`), or a file-like object
+            (such as an open IO stream).
+
+            .. note:: Remote files are retrieved by the Firefly server, and
+                      ``s3://`` URLs are accessed anonymously, so they must point
+                      to publicly readable objects.
         preview_metadata : `bool`, optional
             If True, preview the metadata of the file before loading the data.
             This allows you to select FITS extensions, table columns, etc. and 
@@ -864,9 +877,14 @@ class FireflyClient:
         Parameters
         ----------
         file_input : `str` or `file-like object`, optional
-            The input file to show. It can be a local file path, a URL to a
-            remote file, name of a file on the server (return value of
-            `upload_file()`), or a file-like object (such as an open IO stream).
+            The input file to show. It can be a local file path, a URL of a
+            remote file (``http(s)://`` or ``s3://``), name of a file on the
+            server (return value of `upload_file()`), or a file-like object
+            (such as an open IO stream).
+
+            .. note:: Remote files are retrieved by the Firefly server, and
+                      ``s3://`` URLs are accessed anonymously, so they must point
+                      to publicly readable objects.
         file_on_server : `str`, optional
             The is the name of the file on the server.
             If you use `upload_file()`, then it is the return value of the method. Otherwise it is a file that
@@ -1016,9 +1034,14 @@ class FireflyClient:
         Parameters
         ----------
         file_input : `str` or `file-like object`, optional
-            The input file to show. It can be a local file path, a URL to a
-            remote file, name of a file on the server (return value of
-            `upload_file()`), or a file-like object (such as an open IO stream).
+            The input file to show. It can be a local file path, a URL of a
+            remote file (``http(s)://`` or ``s3://``), name of a file on the
+            server (return value of `upload_file()`), or a file-like object
+            (such as an open IO stream).
+
+            .. note:: Remote files are retrieved by the Firefly server, and
+                      ``s3://`` URLs are accessed anonymously, so they must point
+                      to publicly readable objects.
         file_on_server : `str`, optional
             The name of the file on the server.
             If you use `upload_file()`, then it is the return value of the method. Otherwise it is a file that
