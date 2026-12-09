@@ -1,14 +1,33 @@
 name: "Publish documentation"
 on:
+  # Unreleased docs from master are published under latest/
   push:
     branches:
       - master
+
+  # Stable docs are published on release so they match the version on PyPI
+  # ("released" excludes pre-releases)
+  release:
+    types: [released]
 
   pull_request:
     branches:
       - master
 
-  workflow_dispatch: # Manual trigger
+  # Manual trigger to publish stable docs between releases (e.g. docs-only fixes).
+  # Only run it when master has no unreleased API changes.
+  workflow_dispatch:
+
+# One gh-pages update at a time (shared with cleanup-pr-docs.yml), so concurrent
+# deploys can't overwrite each other's folders; queue: max makes runs wait
+# instead of cancelling pending ones
+concurrency:
+  group: gh-pages
+  queue: max
+
+# Deploys push to gh-pages
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -42,15 +61,40 @@ jobs:
           make clean
           make html
 
-      # Deploy stable docs (root of gh-pages) only from master pushes
+      # The stable deploy replaces the whole site (so pages deleted/renamed in the docs
+      # don't linger), so first carry over latest/ and pr/ from the current site
+      - name: Keep latest/ and pr/ from the current site
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
+        run: |
+          git fetch --depth 1 origin gh-pages
+          for dir in latest pr; do
+            if git checkout FETCH_HEAD -- "$dir" 2>/dev/null; then
+              mv "$dir" docs/_build/html/
+            else
+              echo "No $dir/ on gh-pages"
+            fi
+          done
+
+      # Deploy stable docs (root of gh-pages) on release or manual trigger
       - name: Deploy docs (stable)
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        if: github.event_name == 'release' || github.event_name == 'workflow_dispatch'
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./docs/_build/html
 
+      # Deploy unreleased docs from master to gh-pages under latest/
+      # (without keep_files, only latest/ is replaced, so it has no stale pages)
+      - name: Deploy docs (latest)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./docs/_build/html
+          destination_dir: latest
+
       # Deploy PR preview docs to gh-pages under pr/<number>/
+      # (without keep_files, only this PR's folder is replaced on each push)
       - name: Deploy docs (PR preview)
         if: github.event_name == 'pull_request'
         uses: peaceiris/actions-gh-pages@v3
@@ -58,9 +102,16 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./docs/_build/html
           destination_dir: pr/${{ github.event.pull_request.number }}
-          keep_files: true
 
-      - name: Print PR preview URL
-        if: github.event_name == 'pull_request'
+      # Show the deployed docs link on the workflow run's summary page
+      - name: Add docs URL to run summary
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          echo "Deployed PR docs preview at: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/pr/${{ github.event.pull_request.number }}/"
+          case "$GITHUB_EVENT_NAME" in
+            pull_request) kind="PR preview";          path="pr/$PR_NUMBER/" ;;
+            push)         kind="Latest (unreleased)"; path="latest/" ;;
+            *)            kind="Stable";              path="" ;;
+          esac
+          echo "### 📖 $kind docs deployed: $SITE_URL/$path" >> "$GITHUB_STEP_SUMMARY"

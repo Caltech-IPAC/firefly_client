@@ -1,0 +1,41 @@
+name: "Clean up PR docs preview"
+on:
+  pull_request:
+    types: [closed]
+    branches:
+      - master
+
+# Shares the gh-pages group with publish-docs.yml so it never races a deploy;
+# queue: max makes runs wait instead of cancelling pending ones
+concurrency:
+  group: gh-pages
+  queue: max
+
+# Cleanup pushes to gh-pages
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+
+      - name: Remove pr/<number>/ from gh-pages
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          pr_dir="pr/$PR_NUMBER"
+          if [ ! -d "$pr_dir" ]; then
+            echo "No $pr_dir/ on gh-pages, nothing to clean up"
+            exit 0
+          fi
+          git rm -rq "$pr_dir"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remove docs preview for PR #$PR_NUMBER"
+          git push
+          echo "### 🧹 Removed docs preview: $pr_dir/" >> "$GITHUB_STEP_SUMMARY"
