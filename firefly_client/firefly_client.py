@@ -939,8 +939,7 @@ class FireflyClient:
             service specific `additional_params` > `file_input` (> `file_on_server` > `url`).
         """
         # WebPlotRequest parameters
-        wp_request = {'plotGroupId': 'groupFromPython',
-                      'GroupLocked': False}
+        wp_request = {'plotGroupId': 'groupFromPython'}
         payload = {'wpRequest': wp_request,
                    'useContextModifications': True}
 
@@ -1007,7 +1006,6 @@ class FireflyClient:
 
         three_color = three_color_params if type(three_color_params).__name__ == 'list' else [three_color_params]
         for item in three_color:
-            item.update({'GroupLocked': item.get('GroupLocked') if 'GroupLocked' in item else False})
             item.update({'plotGroupId': item.get('plotGroupId') if 'plotGroupId' in item else 'groupFromPython'})
             item.update({'Title': item.get('Title') if 'Title' in item else '3 Color'})
             if 'plotId' not in item and plot_id:
@@ -1744,6 +1742,43 @@ class FireflyClient:
         payload = dict(matchType=match_type, lockMatch=lock_match)
         return self.dispatch(ACTION_DICT['AlignImages'], payload)
 
+    def lock_images_color_stretch(self, plot_id, lock=True):
+        """
+        Lock or unlock the color and stretch of the images being displayed.
+
+        While locked, a color or stretch change made to one image (with
+        `set_color`, `set_stretch` or in the UI) is applied to all the locked
+        images. Region overlays are shared the same way.
+        This is the "Color, stretch & overlays locked" toggle at the top of the
+        color and stretch drop-downs on the image toolbar.
+
+        Parameters
+        ----------
+        plot_id : `str`
+            ID of any image to lock. The lock applies to every image in the
+            same plot group as this image. Images shown by this client are all
+            in one group unless you give them a different ``plotGroupId``.
+        lock : bool, optional
+            Whether to lock (True) or unlock (False). Default is True.
+
+        Returns
+        -------
+        out : `dict`
+            Status of the request, like {'success': True}.
+
+        Notes
+        -----
+        Unlike `align_images`, locking does not copy one image's settings to
+        the others: the images keep their current color and stretch until the
+        next change. To make all images match one image, lock them first, then
+        call `set_color` or `set_stretch` on that image.
+
+        Images start locked. The lock is kept when the viewer is reinitialized
+        with `reinit_viewer`; reload the Firefly page to reset it.
+        """
+        payload = {'plotId': plot_id, 'overlayColorLock': lock}
+        return self.dispatch(ACTION_DICT['LockImagesColorStretch'], payload)
+
     def set_stretch(self, plot_id, stype=None, algorithm=None, band=None, **additional_params):
         """
         Change the stretch of the image (no band or 3-color per-band cases).
@@ -1788,6 +1823,9 @@ class FireflyClient:
 
         .. note:: `zscale_contrast`, `zscale_samples`, and `zscale_samples_perline` are used when
                   `stype` is 'zscale', and `lower_value` and `upper_value` are used when `stype` is not 'zscale'.
+
+        .. note:: While images are locked (the default), the change is also applied to the
+                  other locked images. See `lock_images_color_stretch`.
         """
 
         serialized_rv = RangeValues.create_rv_by_stretch_type(algorithm, stype, **additional_params)
@@ -1838,6 +1876,9 @@ class FireflyClient:
             Status of the request, like {'success': True}.
 
         .. note:: `pedestal_value` is used when `pedestal_type` is not 'zscale'.
+
+        .. note:: While images are locked (the default), the change is also applied to the
+                  other locked 3-color images. See `lock_images_color_stretch`.
         """
 
         scaling_k = ensure3(scaling_k, 'scaling_k')
@@ -1885,6 +1926,9 @@ class FireflyClient:
             Status of the request, like {'success': True}.
 
         .. note:: when `colormap_id` is -1 for HiPS image, `contrast` and `bias` have no effect.
+
+        .. note:: While images are locked (the default), the change is also applied to the
+                  other locked images. See `lock_images_color_stretch`.
         """
         payload = {'plotId': plot_id,
                    'cbarId': colormap_id,
@@ -1917,8 +1961,11 @@ class FireflyClient:
         -------
         out : `dict`
             Status of the request, like {'success': True}.
+
+        .. note:: While images are locked (the default), the change is also applied to the
+                  other locked 3-color images. See `lock_images_color_stretch`.
         """
-        payload = {'plotId': plot_id, 
+        payload = {'plotId': plot_id,
                    'useRed': use_red,
                    'useGreen': use_green,
                    'useBlue': use_blue,
@@ -2043,6 +2090,8 @@ class FireflyClient:
         plot_id : `str` or `list` of `str`, optional
             ID of the plot that the region layer is created on.
             If None,  then overlay region(s) on all plots in the same group of the active plot.
+            While images are locked (the default), the region layer is overlaid on all
+            the locked images even if `plot_id` is given. See `lock_images_color_stretch`.
 
         Returns
         -------

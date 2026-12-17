@@ -78,6 +78,7 @@ ACTION_DICT = {
     'ZoomImage': 'ImagePlotCntlr.ZoomImage',
     'PanImage': 'ImagePlotCntlr.recenter',
     'AlignImages': 'ImagePlotCntlr.wcsMatch',
+    'LockImagesColorStretch': 'ImagePlotCntlr.OverlayColorLocking',
     'StretchImage': 'ImagePlotCntlr.StretchChange',
     'ColorImage': 'ImagePlotCntlr.ColorChange',
     'CreateRegionLayer': 'DrawLayerCntlr.RegionPlot.createLayer',
