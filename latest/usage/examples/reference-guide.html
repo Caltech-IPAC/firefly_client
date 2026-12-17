@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -688,7 +688,7 @@
 </section>
 <section id="Changing-the-color-stretch">
 <h3>Changing the color stretch<a class="headerlink" href="#Changing-the-color-stretch" title="Link to this heading">#</a></h3>
-<p>Set the stretch for the full image based on IRAF zscale interval with a linear algorithm:</p>
+<p>Set the stretch based on IRAF zscale interval with a linear algorithm. Displayed images are locked for color and stretch by default, so this changes the stretch of all the images, not only the full image:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
 </pre></div>
@@ -708,13 +708,60 @@
 </pre></div></div>
 </div>
 </section>
+<section id="Changing-the-color-and-stretch-lock">
+<h3>Changing the color and stretch lock<a class="headerlink" href="#Changing-the-color-and-stretch-lock" title="Link to this heading">#</a></h3>
+<p>To change one image at a time, unlock the images. A color or stretch change then applies only to the image you pass, so you can compare stretches side by side:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">lock_images_color_stretch</span><span class="p">(</span><span class="n">plot_id</span><span class="o">=</span><span class="n">full_image_plot_id</span><span class="p">,</span> <span class="n">lock</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># Applied to the full image only</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">set_stretch</span><span class="p">(</span><span class="n">plot_id</span><span class="o">=</span><span class="n">full_image_plot_id</span><span class="p">,</span> <span class="n">stype</span><span class="o">=</span><span class="s1">'sigma'</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">lower_value</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">upper_value</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True,
+ &#39;rv_string&#39;: &#39;92,-2.000000,92,30.000000,NaN,2.000000,45,25,600,120,0,NaN,1.000000&#39;}
+</pre></div></div>
+</div>
+<p>Locking the images again doesn’t change any of them by itself. Once you’ve picked a stretch, lock the images first and then set that stretch (or color) on one image, so all the images match:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">lock_images_color_stretch</span><span class="p">(</span><span class="n">plot_id</span><span class="o">=</span><span class="n">full_image_plot_id</span><span class="p">)</span>
+
+<span class="c1"># Applied to all the locked images</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">set_stretch</span><span class="p">(</span><span class="n">plot_id</span><span class="o">=</span><span class="n">full_image_plot_id</span><span class="p">,</span> <span class="n">stype</span><span class="o">=</span><span class="s1">'sigma'</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">lower_value</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">upper_value</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True,
+ &#39;rv_string&#39;: &#39;92,-2.000000,92,30.000000,NaN,2.000000,45,25,600,120,0,NaN,1.000000&#39;}
+</pre></div></div>
+</div>
+</section>
 </section>
 <section id="Show-Table/Catalogs-in-Firefly">
 <h2>Show Table/Catalogs in Firefly<a class="headerlink" href="#Show-Table/Catalogs-in-Firefly" title="Link to this heading">#</a></h2>
 <p>Use the <code class="docutils literal notranslate"><span class="pre">show_table</span></code> method of the FireflyClient object to display a table/catalog. Similar to <code class="docutils literal notranslate"><span class="pre">show_fits_image</span></code>, it can take a local file path, URL (<code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> or <code class="docutils literal notranslate"><span class="pre">s3://</span></code>), or a file-like object as input via the same <code class="docutils literal notranslate"><span class="pre">file_input</span></code> parameter.</p>
 <p>Here we use a 2MASS catalog (using IRSA VO TAP):</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table_url</span> <span class="o">=</span> <span class="s2">"http://irsa.ipac.caltech.edu/TAP/sync?FORMAT=IPAC_TABLE&amp;QUERY=SELECT+*+FROM+fp_psc+WHERE+CONTAINS(POINT('J2000',ra,dec),CIRCLE('J2000',202.4841667,47.23055556,0.125))=1"</span>
@@ -722,7 +769,7 @@
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">table_id</span> <span class="o">=</span> <span class="s1">'2mass-catalog'</span>
@@ -733,7 +780,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -749,7 +796,7 @@
 <h3>Sorting by a column<a class="headerlink" href="#Sorting-by-a-column" title="Link to this heading">#</a></h3>
 <p>You can sort the table by a column in ascending (ASC) or descending (DESC) order:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">sort_table_column</span><span class="p">(</span><span class="n">tbl_id</span><span class="o">=</span><span class="n">table_id</span><span class="p">,</span>
@@ -758,7 +805,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -771,7 +818,7 @@
 <h3>Filtering the rows<a class="headerlink" href="#Filtering-the-rows" title="Link to this heading">#</a></h3>
 <p>Filters can be specified as an SQL WHERE clause-like string with column names quoted:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">apply_table_filters</span><span class="p">(</span><span class="n">tbl_id</span><span class="o">=</span><span class="n">table_id</span><span class="p">,</span> <span class="c1"># note: we use the table id we defined above</span>
@@ -780,7 +827,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -790,7 +837,7 @@
 </div>
 <p>To remove the filters:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">apply_table_filters</span><span class="p">(</span><span class="n">tbl_id</span><span class="o">=</span><span class="n">table_id</span><span class="p">,</span> <span class="n">filters</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
@@ -798,7 +845,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -811,7 +858,7 @@
 <h3>Changing the display options<a class="headerlink" href="#Changing-the-display-options" title="Link to this heading">#</a></h3>
 <p>You can also change how the table is displayed, e.g. to hide the filter row and column types:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">set_table_options</span><span class="p">(</span><span class="n">tbl_id</span><span class="o">=</span><span class="n">table_id</span><span class="p">,</span> <span class="n">showFilters</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">showTypes</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
@@ -819,7 +866,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -833,7 +880,7 @@
 <h2>Plot Chart from the displayed table<a class="headerlink" href="#Plot-Chart-from-the-displayed-table" title="Link to this heading">#</a></h2>
 <p>We can use the displayed table data to plot columns on X and Y axis:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">show_xyplot</span><span class="p">(</span><span class="n">tbl_id</span><span class="o">=</span><span class="n">table_id</span><span class="p">,</span> <span class="n">xCol</span><span class="o">=</span><span class="s1">'j_m'</span><span class="p">,</span> <span class="n">yCol</span><span class="o">=</span><span class="s1">'h_m-k_m'</span><span class="p">)</span>
@@ -841,7 +888,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -851,7 +898,7 @@
 </div>
 <p>Alternatively, more generic method show_chart() can be used to create the same plot which accepts a lot of configuration parameters as <a class="reference external" href="https://plotly.com/javascript/reference/index/">Plotly data structure</a>:</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">trace0</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'tbl_id'</span><span class="p">:</span> <span class="n">table_id</span><span class="p">,</span> <span class="s1">'x'</span><span class="p">:</span> <span class="s2">"tables::j_m"</span><span class="p">,</span> <span class="s1">'y'</span><span class="p">:</span> <span class="s2">"tables::h_m-k_m"</span><span class="p">,</span>
@@ -867,9 +914,9 @@
 </section>
 <section id="Plot-Region-overlays-on-the-displayed-image">
 <h2>Plot Region overlays on the displayed image<a class="headerlink" href="#Plot-Region-overlays-on-the-displayed-image" title="Link to this heading">#</a></h2>
-<p><a class="reference external" href="https://ds9.si.edu/doc/ref/region.html">ds9-style regions</a> can be overlaid on the image displayed by Firefly:</p>
+<p><a class="reference external" href="https://ds9.si.edu/doc/ref/region.html">ds9-style regions</a> can be overlaid on the images displayed by Firefly. Since the images are locked by default, the region layer is overlaid on all of them:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">sources_box</span> <span class="o">=</span> <span class="s2">"icrs;box 202.4841667d 47.23055556d 15' 15' 0d # color=yellow"</span>
@@ -881,7 +928,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -891,7 +938,7 @@
 </div>
 <p>Add region data to an existing region layer:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">ra</span><span class="p">,</span> <span class="n">dec</span> <span class="o">=</span> <span class="mf">202.49808</span><span class="p">,</span> <span class="mf">47.26617</span>
@@ -902,7 +949,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[24]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -912,7 +959,7 @@
 </div>
 <p>To remove region layer:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">delete_region_layer</span><span class="p">(</span><span class="n">image_regions_id</span><span class="p">)</span>
@@ -920,7 +967,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[25]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -932,7 +979,7 @@
 <section id="Show-HiPS-image">
 <h2>Show HiPS image<a class="headerlink" href="#Show-HiPS-image" title="Link to this heading">#</a></h2>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">hips_url</span> <span class="o">=</span> <span class="s1">'http://alasky.u-strasbg.fr/DSS/DSSColor'</span>
@@ -947,7 +994,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[26]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -959,7 +1006,7 @@
 <section id="Show-3-color-image">
 <h2>Show 3-color image<a class="headerlink" href="#Show-3-color-image" title="Link to this heading">#</a></h2>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[27]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># [W4, W2, W1] from WISE all-sky as [R, G, B]</span>
@@ -969,7 +1016,7 @@
 </div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">three_color_params</span> <span class="o">=</span> <span class="p">[</span>
@@ -984,7 +1031,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[28]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -993,7 +1040,7 @@
 </pre></div></div>
 </div>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Because we added more images, align and lock them by WCS again</span>
@@ -1002,7 +1049,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[29]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -1018,7 +1065,7 @@
 <h3>Preview metadata<a class="headerlink" href="#Preview-metadata" title="Link to this heading">#</a></h3>
 <p>It’s often useful to preview the metadata of a data file you have no information about. <code class="docutils literal notranslate"><span class="pre">preview_metadata</span></code> parameter allows you to do that. Here we use a SPHEREx DR1 spectral image from <a class="reference external" href="https://irsa.ipac.caltech.edu/cloud_access/">IRSA’s cloud data</a>, which is ~62 MB so it may take a while to load:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">spherex_l2_s3_url</span> <span class="o">=</span> <span class="s1">'s3://nasa-irsa-spherex/dr1/level2/2025W19_1B/l2b-v27-2026-197/6/level2_2025W19_1B_0146_3D6_spx_l2b-v27-2026-197.fits'</span>
@@ -1028,7 +1075,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[30]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[32]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -1041,7 +1088,7 @@
 <section id="Directly-view-data">
 <h3>Directly view data<a class="headerlink" href="#Directly-view-data" title="Link to this heading">#</a></h3>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">euclid_spec_url</span> <span class="o">=</span> <span class="s1">'http://irsa.ipac.caltech.edu/api/spectrumdm/convert/euclid/q1/SIR/102159776/EUC_SIR_W-COMBSPEC_102159776_2024-11-05T16:21:17.235160Z.fits?dataset_id=euclid_combspec&amp;hdu=217'</span>
@@ -1051,7 +1098,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[31]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[33]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -1130,6 +1177,7 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Zooming">Zooming</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Aligning-multiple-images">Aligning multiple images</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Changing-the-color-stretch">Changing the color stretch</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Changing-the-color-and-stretch-lock">Changing the color and stretch lock</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Show-Table/Catalogs-in-Firefly">Show Table/Catalogs in Firefly</a></li>
@@ -1192,7 +1240,7 @@
 </div>
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on Dec 09, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p></div>
       

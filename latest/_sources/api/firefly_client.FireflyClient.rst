@@ -54,6 +54,7 @@ FireflyClient
       ~FireflyClient.is_slate
       ~FireflyClient.is_triview
       ~FireflyClient.launch_browser
+      ~FireflyClient.lock_images_color_stretch
       ~FireflyClient.make_client
       ~FireflyClient.make_lab_client
       ~FireflyClient.overlay_footprints
@@ -136,6 +137,7 @@ FireflyClient
    .. automethod:: is_slate
    .. automethod:: is_triview
    .. automethod:: launch_browser
+   .. automethod:: lock_images_color_stretch
    .. automethod:: make_client
    .. automethod:: make_lab_client
    .. automethod:: overlay_footprints

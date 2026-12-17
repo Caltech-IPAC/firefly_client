@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 09, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -435,7 +435,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 <h2>Setup<a class="headerlink" href="#Setup" title="Link to this heading">#</a></h2>
 <p>First, we create a <code class="docutils literal notranslate"><span class="pre">FireflyClient</span></code> instance and open a Firefly viewer. See <a class="reference external" href="./initializing-vanilla.html">Initializing a FireflyClient instance</a> for more details.</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Uncomment the next line to install dependencies if needed.</span>
@@ -444,7 +444,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">firefly_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">FireflyClient</span>
@@ -666,7 +666,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </section>
 <section id="Changing-the-color-stretch">
 <h3>Changing the color stretch<a class="headerlink" href="#Changing-the-color-stretch" title="Link to this heading">#</a></h3>
-<p>Set the stretch for the full image based on IRAF zscale interval with a linear algorithm:</p>
+<p>Set the stretch based on IRAF zscale interval with a linear algorithm. Displayed images are locked for color and stretch by default, so this changes the stretch of all the images, not only the full image:</p>
 <div class="nbinput docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
 </pre></div>
@@ -711,6 +711,53 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </pre></div></div>
 </div>
 </section>
+<section id="Changing-the-color-and-stretch-lock">
+<h3>Changing the color and stretch lock<a class="headerlink" href="#Changing-the-color-and-stretch-lock" title="Link to this heading">#</a></h3>
+<p>To change one image at a time, unlock the images. A color or stretch change then applies only to the image you pass, so you can compare stretches side by side:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">lock_images_color_stretch</span><span class="p">(</span><span class="n">plot_id</span><span class="o">=</span><span class="n">full_image_plot_id</span><span class="p">,</span> <span class="n">lock</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+<span class="c1"># Applied to the full image only</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">set_stretch</span><span class="p">(</span><span class="n">plot_id</span><span class="o">=</span><span class="n">full_image_plot_id</span><span class="p">,</span> <span class="n">stype</span><span class="o">=</span><span class="s1">'sigma'</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">lower_value</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">upper_value</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True,
+ &#39;rv_string&#39;: &#39;92,-2.000000,92,30.000000,NaN,2.000000,45,25,600,120,0,NaN,1.000000&#39;}
+</pre></div></div>
+</div>
+<p>Locking the images again doesn’t change any of them by itself. Once you’ve picked a stretch, lock the images first and then set that stretch (or color) on one image, so all the images match:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">lock_images_color_stretch</span><span class="p">(</span><span class="n">plot_id</span><span class="o">=</span><span class="n">full_image_plot_id</span><span class="p">)</span>
+
+<span class="c1"># Applied to all the locked images</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">set_stretch</span><span class="p">(</span><span class="n">plot_id</span><span class="o">=</span><span class="n">full_image_plot_id</span><span class="p">,</span> <span class="n">stype</span><span class="o">=</span><span class="s1">'sigma'</span><span class="p">,</span> <span class="n">algorithm</span><span class="o">=</span><span class="s1">'log'</span><span class="p">,</span> <span class="n">lower_value</span><span class="o">=-</span><span class="mi">2</span><span class="p">,</span> <span class="n">upper_value</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True,
+ &#39;rv_string&#39;: &#39;92,-2.000000,92,30.000000,NaN,2.000000,45,25,600,120,0,NaN,1.000000&#39;}
+</pre></div></div>
+</div>
+</section>
 </section>
 <section id="Advanced-Usage-(Low-level,-Unstable-API)">
 <h2>Advanced Usage (Low-level, Unstable API)<a class="headerlink" href="#Advanced-Usage-(Low-level,-Unstable-API)" title="Link to this heading">#</a></h2>
@@ -719,7 +766,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 <h3>Changing the color map<a class="headerlink" href="#Changing-the-color-map" title="Link to this heading">#</a></h3>
 <p>FireflyClient doesn’t provide a high-level method to change the color map but you can do so by using the lower-level API: dispatch the relevant JavaScript action with the required parameters in the payload.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">dispatch</span><span class="p">(</span><span class="n">action_type</span><span class="o">=</span><span class="s1">'ImagePlotCntlr.ColorChange'</span><span class="p">,</span>
@@ -731,7 +778,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -745,7 +792,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 <p>It can be advantageous to specify the zoom, stretch, and color table parameters in the same command that displays the image, to avoid problems with the later commands being ignored when the image display has not completed.</p>
 <p>To specify the stretch as part of the image display, you can generate a range values string. This example is for an asinh stretch with a Q value of 6 and an upper level of 98 percent:</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">firefly_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">RangeValues</span>
@@ -758,7 +805,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 <p>The zoom value can be specified in several different ways. When displaying images with different pixel scales, the best practice is to specify <code class="docutils literal notranslate"><span class="pre">ZoomType='ARCSEC_PER_SCREEN_PIX'</span></code> and then the numerical value, e.g. <code class="docutils literal notranslate"><span class="pre">ZoomArcsecPerScreenPix=0.3</span></code>.</p>
 <p>These parameters use the key names defined in <a class="reference external" href="https://github.com/Caltech-IPAC/firefly/blob/dev/docs/fits-plotting-parameters.md">FITS Plotting Parameters</a> for the Firefly JavaScript. They can be passed to the <code class="docutils literal notranslate"><span class="pre">show_fits_image</span></code> method as additional keyword arguments:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">show_fits_image</span><span class="p">(</span><span class="n">file_input</span><span class="o">=</span><span class="n">cutout_image_url</span><span class="p">,</span>
@@ -774,7 +821,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -788,7 +835,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 <p>Instead of providing FITS image file (as a local file path, URL, or file-like object), you can also retrieve images by utilizing Firefly’s image search processors that powers the IRSA archives.</p>
 <p>A table of available projects for image searches is maintained in the Firefly code base. The information can be retrieved into an Astropy table:</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">astropy.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">Table</span>
@@ -799,7 +846,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
 <p>To select images available for the WISE AllSky project:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">wise_surveys</span> <span class="o">=</span> <span class="n">surveys</span><span class="p">[</span><span class="n">surveys</span><span class="p">[</span><span class="s1">'missionId'</span><span class="p">]</span> <span class="o">==</span> <span class="s1">'WISE'</span><span class="p">]</span>
@@ -808,7 +855,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[19]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
 </pre></div>
 </div>
 <div class="output_area rendered_html docutils container">
@@ -824,7 +871,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
 <p>To search the WISE AllSky survey in W1 band:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">size_in_arcsec</span> <span class="o">=</span> <span class="mi">600</span>
@@ -847,7 +894,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[20]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[22]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -857,7 +904,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
 <p>Since we added additional images to the viewer, we re-align and lock them by WCS so panning/zooming stays in sync:</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">align_images</span><span class="p">(</span><span class="n">lock_match</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -865,7 +912,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[21]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[23]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -945,6 +992,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Zooming">Zooming</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Changing-the-color-stretch">Changing the color stretch</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Aligning-multiple-images">Aligning multiple images</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Changing-the-color-and-stretch-lock">Changing the color and stretch lock</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Advanced-Usage-(Low-level,-Unstable-API)">Advanced Usage (Low-level, Unstable API)</a><ul class="nav section-nav flex-column">
@@ -997,7 +1045,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on Dec 09, 2026.
+  Last updated on Dec 17, 2026.
   <br/>
 </p></div>
       
