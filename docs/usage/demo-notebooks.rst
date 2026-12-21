@@ -11,7 +11,7 @@ For a high-level overview of the Firefly Python client API and important methods
 .. toctree::
     :maxdepth: 2
 
-    examples/reference-guide
+    reference-guide
 
 
 Science Use-cases
