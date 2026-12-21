@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -352,7 +352,7 @@
 <li class="toctree-l1"><a class="reference internal" href="charting.html">Visualizing tables as Charts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="callbacks-extensions.html">Advanced: Callbacks and Extensions</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="demo-notebooks.html">Demo Notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples/reference-guide.html">Reference Guide to Firefly Python Client API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference-guide.html">Reference Guide to Firefly Python Client API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/demo-3color.html">Show a 3 color image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/demo-HiPS.html">Show HiPS Image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/demo-basic.html">Basic API Usage</a></li>
@@ -453,7 +453,7 @@
 <h2>Imports<a class="headerlink" href="#Imports" title="Link to this heading">#</a></h2>
 <p>The only required import here is <code class="docutils literal notranslate"><span class="pre">FireflyClient</span></code>.</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Uncomment the next line if you have not installed the firefly-client package already.</span>
@@ -462,7 +462,7 @@
 </div>
 </div>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">firefly_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">FireflyClient</span>
@@ -477,7 +477,7 @@
 <h3>1. From Jupyter Notebook (or a Python shell)<a class="headerlink" href="#1.-From-Jupyter-Notebook-(or-a-Python-shell)" title="Link to this heading">#</a></h3>
 <p>You can use <code class="docutils literal notranslate"><span class="pre">make_client()</span></code> in a Jupyter Notebook (or even a Python shell), which will open the Firefly viewer in a new web browser tab. <code class="docutils literal notranslate"><span class="pre">make_client()</span></code> also allows you to pass the URL directly (other than through environment variable) as the <code class="docutils literal notranslate"><span class="pre">url</span></code> parameter.</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># fc = FireflyClient.make_client() # URL is taken from FIREFLY_URL env variable</span>
@@ -504,7 +504,7 @@
 <li><p>Set <code class="docutils literal notranslate"><span class="pre">FIREFLY_URL</span></code> environment variable before running <code class="docutils literal notranslate"><span class="pre">jupyter</span> <span class="pre">lab</span></code>.</p></li>
 </ol>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># fc = FireflyClient.make_lab_client()</span>
@@ -519,7 +519,7 @@
 <h3>Reinitialize the viewer<a class="headerlink" href="#Reinitialize-the-viewer" title="Link to this heading">#</a></h3>
 <p>To clean the state of the Firefly server (i.e., remove all displayed components and start fresh), you can reinitialize the viewer. This is specifically helpful if a Python connection with the server is already open and re-running <code class="docutils literal notranslate"><span class="pre">make_lab_client</span></code> (or <code class="docutils literal notranslate"><span class="pre">make_client</span></code>) leads to stale state.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">reinit_viewer</span><span class="p">()</span>
@@ -527,7 +527,7 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
@@ -540,7 +540,7 @@
 <h3>Explicitly open a browser tab<a class="headerlink" href="#Explicitly-open-a-browser-tab" title="Link to this heading">#</a></h3>
 <p>By default, <code class="docutils literal notranslate"><span class="pre">make_client()</span></code> opens a browser tab for Firefly. You can also trigger that behavior explicitly for a <code class="docutils literal notranslate"><span class="pre">FireflyClient</span></code> object by using the <code class="docutils literal notranslate"><span class="pre">launch_browser</span></code> method. It will return two values: a boolean indicating whether the web browser open was successful, and the URL for your web browser.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">launch_browser</span><span class="p">()</span>
@@ -548,13 +548,13 @@
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
 </pre></div>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 (True,
- &#39;https://irsa.ipac.caltech.edu/irsaviewer/?__wsch=anNpbmdoYWwyMDI2LTAxLTA3&#39;)
+ &#39;https://irsa.ipac.caltech.edu/irsaviewer/?__wsch=cnVubmVyMjAyNi0xMi0yMQ&#39;)
 </pre></div></div>
 </div>
 </section>
@@ -562,7 +562,7 @@
 <h3>Display Firefly URL<a class="headerlink" href="#Display-Firefly-URL" title="Link to this heading">#</a></h3>
 <p>You can use <code class="docutils literal notranslate"><span class="pre">display_url()</span></code> to print the browser URL if running in a terminal, and to show a clickable link if running in a Jupyter notebook.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">display_url</span><span class="p">()</span>
@@ -573,7 +573,7 @@
 <div class="prompt empty docutils container">
 </div>
 <div class="output_area rendered_html docutils container">
-Open your web browser to <a href="https://irsa.ipac.caltech.edu/irsaviewer/?__wsch=anNpbmdoYWwyMDI2LTAxLTA3"" target="_blank">this link</a></div>
+Open your web browser to <a href="https://irsa.ipac.caltech.edu/irsaviewer/?__wsch=cnVubmVyMjAyNi0xMi0yMQ"" target="_blank">this link</a></div>
 </div>
 </section>
 <section id="Set-a-custom-channel">
@@ -581,7 +581,7 @@ Open your web browser to <a href="https://irsa.ipac.caltech.edu/irsaviewer/?__ws
 <p><code class="docutils literal notranslate"><span class="pre">FireflyClient</span></code> opens a connection to the Firefly server on a particular WebSocket channel. You can override it when using <code class="docutils literal notranslate"><span class="pre">make_client()</span></code> as shown below.</p>
 <p>In typical usage, it is unnecessary to set the channel when instantiating <code class="docutils literal notranslate"><span class="pre">FireflyClient</span></code>, as a unique string will be auto-generated. If you do wish to set the channel explicitly (e.g., for sharing your Firefly viewer/display with someone else), take care to make the channel unique.</p>
 <div class="nbinput nblast docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc2</span> <span class="o">=</span> <span class="n">FireflyClient</span><span class="o">.</span><span class="n">make_client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">"https://irsa.ipac.caltech.edu/irsaviewer"</span><span class="p">,</span>
@@ -698,7 +698,7 @@ Open your web browser to <a href="https://irsa.ipac.caltech.edu/irsaviewer/?__ws
 </div>
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on Dec 17, 2026.
+  Last updated on Dec 21, 2026.
   <br/>
 </p></div>
       

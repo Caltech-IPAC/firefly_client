@@ -56,7 +56,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 17, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -352,7 +352,7 @@
 <li class="toctree-l1"><a class="reference internal" href="charting.html">Visualizing tables as Charts</a></li>
 <li class="toctree-l1"><a class="reference internal" href="callbacks-extensions.html">Advanced: Callbacks and Extensions</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="demo-notebooks.html">Demo Notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
-<li class="toctree-l2"><a class="reference internal" href="examples/reference-guide.html">Reference Guide to Firefly Python Client API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference-guide.html">Reference Guide to Firefly Python Client API</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/demo-3color.html">Show a 3 color image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/demo-HiPS.html">Show HiPS Image</a></li>
 <li class="toctree-l2"><a class="reference internal" href="examples/demo-basic.html">Basic API Usage</a></li>
@@ -427,13 +427,13 @@
                 <article class="bd-article">
                   
   <!--
-NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb` and augmented with content from the legacy RST docs so the usage docs and reference guide stay in sync.
+NOTE: Cells below are intentionally copied from `reference-guide.ipynb` and augmented with content from the legacy RST docs so the usage docs and reference guide stay in sync.
 --><section id="Displaying-HiPS-Images">
 <h1>Displaying HiPS Images<a class="headerlink" href="#Displaying-HiPS-Images" title="Link to this heading">#</a></h1>
 <p>This notebook shows how to display HiPS (Hierarchical Progressive Survey) images in Firefly and how to add MOC layer to them.</p>
 <section id="Setup">
 <h2>Setup<a class="headerlink" href="#Setup" title="Link to this heading">#</a></h2>
-<p>First, we create a <code class="docutils literal notranslate"><span class="pre">FireflyClient</span></code> instance and open a Firefly viewer. See <a class="reference external" href="./initializing-vanilla.html">Initializing a FireflyClient instance</a> for more details.</p>
+<p>First, we create a <code class="docutils literal notranslate"><span class="pre">FireflyClient</span></code> instance and open a Firefly viewer. See <a class="reference internal" href="initializing-vanilla.html"><span class="doc">Initializing a FireflyClient instance</span></a> for more details.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
 </pre></div>
@@ -514,7 +514,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 <h2>Overlay MOC (sky coverage map)<a class="headerlink" href="#Overlay-MOC-(sky-coverage-map)" title="Link to this heading">#</a></h2>
 <p>You can overlay a MOC (Multi-Order Coverage map) on the HiPS image to visually compare the sky coverage. A MOC is typically a single-column table in FITS format, so we can display it using the <code class="docutils literal notranslate"><span class="pre">show_table</span></code> method. It is recommended to set the <code class="docutils literal notranslate"><span class="pre">visible</span></code> parameter to <code class="docutils literal notranslate"><span class="pre">False</span></code> so as not to show a table display in Firefly after fetching the table data for the provided MOC file.</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">moc_url</span> <span class="o">=</span> <span class="s1">'https://irsa.ipac.caltech.edu/data/MOC/spitzer_seip.moc.fits'</span>
@@ -524,7 +524,8 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
 </div>
 <div class="nboutput nblast docutils container">
-<div class="prompt empty docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
@@ -633,7 +634,7 @@ NOTE: Cells below are intentionally copied from `examples/reference-guide.ipynb`
 </div>
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on Dec 17, 2026.
+  Last updated on Dec 21, 2026.
   <br/>
 </p></div>
       
