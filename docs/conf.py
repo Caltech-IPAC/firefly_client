@@ -7,6 +7,7 @@
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
 
 # Make local extension modules under _ext/ importable
+import json
 import os
 import sys
 sys.path.insert(0, os.path.abspath('_ext'))
@@ -66,14 +67,35 @@ html_theme_options = {
 myst_heading_anchors = 3
 
 # nbsphinx configuration: render notebooks and Python scripts
-# Do not execute notebooks during docs build; use stored outputs if present.
-nbsphinx_execute = 'never'
+# Execute the usage notebooks (committed without outputs) on every build, so a
+# notebook that raises fails the build. Set NBSPHINX_EXECUTE=never for a quick
+# local build without outputs.
+nbsphinx_execute = os.environ.get('NBSPHINX_EXECUTE', 'always')
+nbsphinx_allow_errors = False
+nbsphinx_timeout = 180  # seconds per cell
 
-# Allow build to continue even if some notebooks error (useful for demos).
-nbsphinx_allow_errors = True
+# Notebooks call make_client(), which opens a browser tab by default; the
+# 'true' command makes that a no-op for the notebook kernels
+os.environ.setdefault('BROWSER', 'true')
 
 # Ensure Pygments syntax highlighting for Jupyter code cells.
 nbsphinx_codecell_lexer = 'ipython'
 
 # Remove the .txt suffix that gets added to source files
 html_sourcelink_suffix = ''
+
+
+def _never_execute_examples(app, docname, source):
+    """Render notebooks under examples/ from their stored outputs, without executing them.
+
+    They are unmaintained demos, so unlike the usage notebooks they aren't expected to run.
+    nbsphinx has no per-directory option, so set its per-notebook metadata here.
+    """
+    if docname.startswith('usage/examples/') and str(app.env.doc2path(docname)).endswith('.ipynb'):
+        notebook = json.loads(source[0])
+        notebook['metadata'].setdefault('nbsphinx', {})['execute'] = 'never'
+        source[0] = json.dumps(notebook)
+
+
+def setup(app):
+    app.connect('source-read', _never_execute_examples)

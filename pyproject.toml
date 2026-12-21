@@ -53,5 +53,8 @@ docs = [
     "pydata-sphinx-theme",
     "myst-parser",
     "nbsphinx",
-    "ipython" # for syntax highlighting in notebooks html output
+    "ipython", # for syntax highlighting in notebooks html output
+    # for executing the usage notebooks during the docs build
+    "ipykernel",
+    "astropy",
 ]
