@@ -116,3 +116,5 @@ jobs:
             *)            kind="Stable";              path="" ;;
           esac
           echo "### 📖 $kind docs deployed: $SITE_URL/$path" >> "$GITHUB_STEP_SUMMARY"
+          # GitHub's own pages-build-deployment run publishes the push afterwards
+          echo "It may take a minute to go live; until then the link can return 404." >> "$GITHUB_STEP_SUMMARY"
