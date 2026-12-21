@@ -18,6 +18,12 @@ on:
   # Only run it when master has no unreleased API changes.
   workflow_dispatch:
 
+  # Weekly build without deploying: the docs build executes the usage notebooks
+  # against a public Firefly server, so this catches server-side changes that
+  # break them while no PR is open
+  schedule:
+    - cron: '0 8 * * 1'
+
 # One gh-pages update at a time (shared with cleanup-pr-docs.yml), so concurrent
 # deploys can't overwrite each other's folders; queue: max makes runs wait
 # instead of cancelling pending ones
@@ -45,12 +51,6 @@ jobs:
         with:
           python-version: '3.10'
           cache: 'pip'
-
-      - name: Create environment
-        run: |
-          pip install --upgrade pip
-          python -m venv .venv
-          source .venv/bin/activate
 
       - name: Install the package with docs dependencies
         run: pip install -e .[docs]
@@ -105,6 +105,7 @@ jobs:
 
       # Show the deployed docs link on the workflow run's summary page
       - name: Add docs URL to run summary
+        if: github.event_name != 'schedule'
         env:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
@@ -115,3 +116,5 @@ jobs:
             *)            kind="Stable";              path="" ;;
           esac
           echo "### 📖 $kind docs deployed: $SITE_URL/$path" >> "$GITHUB_STEP_SUMMARY"
+          # GitHub's own pages-build-deployment run publishes the push afterwards
+          echo "It may take a minute to go live; until then the link can return 404." >> "$GITHUB_STEP_SUMMARY"

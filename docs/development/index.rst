@@ -8,4 +8,5 @@ Developer Guide
 
     guide
     new-release-procedure.md
+    testing.md
 

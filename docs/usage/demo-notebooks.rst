@@ -11,7 +11,7 @@ For a high-level overview of the Firefly Python client API and important methods
 .. toctree::
     :maxdepth: 2
 
-    examples/reference-guide
+    reference-guide
 
 
 Science Use-cases
@@ -29,8 +29,9 @@ The following notebook tutorials demonstrate the use of Firefly Python client:
 Other Examples
 ---------------
 
-For a full list of notebooks/scripts that demonstrate the use of
-Firefly Python client, refer to the following:
+These notebooks/scripts also demonstrate the use of Firefly Python client.
+They aren't maintained or tested like the rest of this documentation, so some
+may use outdated API or no longer run as shown:
 
 .. toctree::
     :maxdepth: 1

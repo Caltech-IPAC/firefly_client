@@ -143,10 +143,11 @@ class FireflyClient:
         start_browser_tab : `bool`
             If True start a browser tab, if False start a lab tab. start_tab must
             also be True.
-            To start a new tab you will have to disable popup blocking for the Jupyterlab site.
-                Chrome: look at the right side of the address bar
-                Firefox: a preference bar appears at the top
-                Safari: shows an animation to follow on the left side bar
+            To start a new tab you will have to disable popup blocking for the Jupyterlab site:
+
+            - Chrome: look at the right side of the address bar
+            - Firefox: a preference bar appears at the top
+            - Safari: shows an animation to follow on the left side bar
         html_file: `str`, optional
             HTML file that is the 'landing page' for users, appended to the URL.
             Defaults to the value of the environment variable 'FIREFLY_URL' if
@@ -463,7 +464,7 @@ class FireflyClient:
         Normally this method will be called without any parameters.
 
         Parameters
-        -------------
+        ----------
         channel : `str`, optional
             A different channel string than the default.
 
@@ -1502,13 +1503,11 @@ class FireflyClient:
         ----------
         func : function
             The function to apply to the callback data. It must take as arguments:
-            absolute_row, relative_row, column_data, table_id.
-            absolute_row is a zero-based index to the highlighted row,
-                in the original table data.
-            relative_row is the index to the highlighted row in the table view.
-            column_data is a dictionary of column name:data value pairs,
-                for the highlighted row.
-            table_id is a string identifying the table in Firefly.
+
+            - absolute_row: zero-based index of the highlighted row in the original table data
+            - relative_row: index of the highlighted row in the table view
+            - column_data: dictionary of column name: data value pairs for the highlighted row
+            - table_id: string identifying the table in Firefly
         columns : `list` or None
             List of column names for which to return data.
             If the list is empty, the column_data will be an empty dictionary.
@@ -2182,7 +2181,7 @@ class FireflyClient:
             ID of the region layer where the region entries are removed from.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}.
         """
@@ -2214,7 +2213,7 @@ class FireflyClient:
             File to get the mask from. The mask will be taken from the original file if not specified.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}.
         """
@@ -2242,7 +2241,7 @@ class FireflyClient:
             ID of the mask layer to be removed.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}
         """
@@ -2267,7 +2266,7 @@ class FireflyClient:
             For e.g. '("ra" > 185 AND "ra" < 185.1) OR ("dec" > 15 AND "dec" < 15.1) AND "band" IN (1,2)'.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}
         """
@@ -2290,7 +2289,7 @@ class FireflyClient:
             'ASC' for ascending, and 'DESC' for descending. Default is ''.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}
         """
@@ -2347,7 +2346,7 @@ class FireflyClient:
             for all the supported options.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}
 
