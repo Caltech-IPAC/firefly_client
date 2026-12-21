@@ -53,5 +53,5 @@ How the pieces fit together:
 
 - **A payload test fails:** if you meant to change the payload, update the expected value. If not, your change altered what's sent to Firefly.
 - **The outputs test fails:** clear the notebook's outputs with the command in the failure message.
-- **The docs build fails in a notebook:** the log names the notebook and the cell. If the error is a connection failure in the first `make_client` cell, IRSA Viewer was probably unreachable: re-run the job. A failed deploy leaves the published site at its last good version.
+- **The docs build fails in a notebook:** the log names the notebook and the cell. If the error is a connection failure or an HTTP 5xx from a server the notebook uses (IRSA Viewer in the first `make_client` cell, or a data service such as IRSA TAP), that server was probably down: re-run the job. To keep this rare, have notebooks download data from IRSA, which the build depends on anyway, rather than adding other servers. A failed deploy leaves the published site at its last good version.
 - **The weekly build fails with no recent changes here:** a Firefly server change likely broke a notebook. Reproduce it in the viewer and decide whether the fix belongs in the client or in Firefly.
