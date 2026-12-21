@@ -1,0 +1,995 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Displaying Tables and Catalogs &#8212; firefly_client  documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+    <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script>window.MathJax = {"tex": {"inlineMath": [["$", "$"], ["\\(", "\\)"]], "processEscapes": true}, "options": {"ignoreHtmlClass": "tex2jax_ignore|mathjax_ignore|document", "processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'usage/viewing-tables';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom-icon.js?v=a18babe4"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Visualizing tables as Charts" href="charting.html" />
+    <link rel="prev" title="Visualizing Regions on Images" href="overlaying-regions.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+    <meta name="docbuild:last-update" content="Dec 21, 2026"/>
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">firefly_client  documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Usage
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Caltech-IPAC/firefly_client" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/firefly-client" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-pypi fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">PyPI</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="index.html">
+    Usage
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../development/index.html">
+    Development
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../reference.html">
+    API
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/Caltech-IPAC/firefly_client" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-github fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/firefly-client" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-custom fa-pypi fa-lg" aria-hidden="true"></i>
+            <span class="sr-only">PyPI</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar"><svg class="pst-icon svg-inline--fa" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="getting-started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="initializing-vanilla.html">Initializing a FireflyClient instance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying-images.html">Displaying FITS Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying-3color.html">Displaying 3-Color FITS Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="displaying-hips.html">Displaying HiPS Images</a></li>
+<li class="toctree-l1"><a class="reference internal" href="overlaying-regions.html">Visualizing Regions on Images</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Displaying Tables and Catalogs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="charting.html">Visualizing tables as Charts</a></li>
+<li class="toctree-l1"><a class="reference internal" href="callbacks-extensions.html">Advanced: Callbacks and Extensions</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="demo-notebooks.html">Demo Notebooks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference-guide.html">Reference Guide to Firefly Python Client API</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/demo-3color.html">Show a 3 color image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/demo-HiPS.html">Show HiPS Image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/demo-basic.html">Basic API Usage</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/demo-multiple-table.html">Show a file containing multiple tables</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/demo-overlay-footprint.html">Overlay a footprint on image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/demo-region.html">Add region data to image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/demo-simple-callback-in-jupyter.html">Extensions and Callback</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/demo-simple-callback-in-terminal.html">Extensions and Callback via Terminal</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/plot-interface.html">Plot interface: <code class="docutils literal notranslate"><span class="pre">firefly_client.plot</span></code> module</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/filetable.html">Load files as a table of data products</a></li>
+<li class="toctree-l2"><a class="reference internal" href="examples/multi-moc.html">Load multiple MOCs</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Using firefly_client</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Displaying Tables and Catalogs</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="Displaying-Tables-and-Catalogs">
+<h1>Displaying Tables and Catalogs<a class="headerlink" href="#Displaying-Tables-and-Catalogs" title="Link to this heading">#</a></h1>
+<p>This notebook shows how to display tables in Firefly and how to modify the table display (filtering/sorting). Catalog tables are overlaid on images by default if Firefly recognizes celestial coordinates in the table.</p>
+<section id="Setup">
+<h2>Setup<a class="headerlink" href="#Setup" title="Link to this heading">#</a></h2>
+<p>First, we create a <code class="docutils literal notranslate"><span class="pre">FireflyClient</span></code> instance and open a Firefly viewer. See <a class="reference internal" href="initializing-vanilla.html"><span class="doc">Initializing a FireflyClient instance</span></a> for more details. Then, we display a FITS image from a URL so that we have an image for catalog overlays. See <a class="reference internal" href="displaying-images.html"><span class="doc">Displaying a FITS Image</span></a> for more details.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Uncomment the next line to install dependencies if needed.</span>
+<span class="c1"># !pip install firefly-client astropy</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">firefly_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">FireflyClient</span>
+
+<span class="c1"># Following imports are just for example data fetching and processing (not needed always)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astropy.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">download_file</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">astropy.table</span><span class="w"> </span><span class="kn">import</span> <span class="n">Table</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">io</span>
+
+<span class="c1"># Initialize a FireflyClient instance</span>
+<span class="n">fc</span> <span class="o">=</span> <span class="n">FireflyClient</span><span class="o">.</span><span class="n">make_client</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">"https://irsa.ipac.caltech.edu/irsaviewer"</span><span class="p">)</span>
+
+<span class="c1"># Display a FITS image (from URL of WISE W2 cutout of M51 galaxy)</span>
+<span class="n">cutout_image_url</span> <span class="o">=</span> <span class="s1">'https://irsa.ipac.caltech.edu/ibe/data/wise/allsky/4band_p1bm_frm/9a/05379a/141/05379a141-w2-int-1b.fits?center=202.4841667,47.23055556&amp;size=400pix'</span>
+<span class="n">plot_id</span> <span class="o">=</span> <span class="s1">'wise-cutout'</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">show_fits_image</span><span class="p">(</span><span class="n">file_input</span><span class="o">=</span><span class="n">cutout_image_url</span><span class="p">,</span> <span class="n">plot_id</span><span class="o">=</span><span class="n">plot_id</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s1">'WISE Cutout'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+</section>
+<section id="Display-a-Table">
+<h2>Display a Table<a class="headerlink" href="#Display-a-Table" title="Link to this heading">#</a></h2>
+<p>Use <code class="docutils literal notranslate"><span class="pre">show_table</span></code> method of the FireflyClient object to display a table. Similar to <code class="docutils literal notranslate"><span class="pre">show_fits_image</span></code>, it can take a URL (<code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> or <code class="docutils literal notranslate"><span class="pre">s3://</span></code>), a local file path, or a file-like object as input via the <code class="docutils literal notranslate"><span class="pre">file_input</span></code> parameter.</p>
+<section id="From-a-local-file">
+<h3>From a local file<a class="headerlink" href="#From-a-local-file" title="Link to this heading">#</a></h3>
+<p>You can specify path of any local table file. Here we download the Gaia DR3 catalog for 300” cone around M51 and use its file path:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tbl_url_gaia</span> <span class="o">=</span> <span class="s2">"https://irsa.ipac.caltech.edu/TAP/sync?QUERY=SELECT+*+FROM+gaia_dr3_source+WHERE+CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',202.4841667,47.23055556,0.083333))=1"</span>
+<span class="n">tbl_fpath_gaia</span> <span class="o">=</span> <span class="n">download_file</span><span class="p">(</span><span class="n">tbl_url_gaia</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
+<span class="n">tbl_fpath_gaia</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[3]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+&#39;/home/runner/.astropy/cache/download/url/304fb58923fccb91ef31ca68ac7e5587/contents&#39;
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tbl_id_gaia</span> <span class="o">=</span> <span class="s1">'gaia-catalog'</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">show_table</span><span class="p">(</span><span class="n">file_input</span><span class="o">=</span><span class="n">tbl_fpath_gaia</span><span class="p">,</span>
+              <span class="n">tbl_id</span><span class="o">=</span><span class="n">tbl_id_gaia</span><span class="p">,</span>
+              <span class="n">title</span><span class="o">=</span><span class="s1">'Gaia Catalog'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[4]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Displaying a catalog table also caused Firefly to overlay the image with markers for each row of the table by default. Also we see the active chart and coverage tab as bonus! If we have more than one images displayed, the catalog overlay will appear to all images that cover the catalog area.</p>
+</div>
+</section>
+<section id="From-an-in-memory-file-like-object">
+<h3>From an in-memory file-like object<a class="headerlink" href="#From-an-in-memory-file-like-object" title="Link to this heading">#</a></h3>
+<p>You can also use a file-like object (e.g. <code class="docutils literal notranslate"><span class="pre">StringIO</span></code> or <code class="docutils literal notranslate"><span class="pre">BytesIO</span></code> stream) instead of a local file path or URL. This is useful when you are working with a Table file in memory (for e.g. as an Astropy Table) and don’t want to write it to disk.</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">gaia_tbl</span> <span class="o">=</span> <span class="n">Table</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">tbl_fpath_gaia</span><span class="p">,</span> <span class="n">use_names_over_ids</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">gaia_galaxy_tbl</span> <span class="o">=</span> <span class="n">gaia_tbl</span><span class="p">[</span><span class="n">gaia_tbl</span><span class="p">[</span><span class="s1">'classprob_dsc_combmod_galaxy'</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mf">0.95</span><span class="p">]</span>
+<span class="n">gaia_galaxy_tbl</span><span class="p">[:</span><span class="mi">5</span><span class="p">]</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[5]:
+</pre></div>
+</div>
+<div class="output_area rendered_html docutils container">
+<div><i>Table length=5</i>
+<table id="table140003127913216" class="table-striped table-bordered table-condensed">
+<thead><tr><th>solution_id</th><th>designation</th><th>source_id</th><th>random_index</th><th>ref_epoch</th><th>ra</th><th>ra_error</th><th>dec</th><th>dec_error</th><th>parallax</th><th>parallax_error</th><th>parallax_over_error</th><th>pm</th><th>pmra</th><th>pmra_error</th><th>pmdec</th><th>pmdec_error</th><th>ra_dec_corr</th><th>ra_parallax_corr</th><th>ra_pmra_corr</th><th>ra_pmdec_corr</th><th>dec_parallax_corr</th><th>dec_pmra_corr</th><th>dec_pmdec_corr</th><th>parallax_pmra_corr</th><th>parallax_pmdec_corr</th><th>pmra_pmdec_corr</th><th>astrometric_n_obs_al</th><th>astrometric_n_obs_ac</th><th>astrometric_n_good_obs_al</th><th>astrometric_n_bad_obs_al</th><th>astrometric_gof_al</th><th>astrometric_chi2_al</th><th>astrometric_excess_noise</th><th>astrometric_excess_noise_sig</th><th>astrometric_params_solved</th><th>astrometric_primary_flag</th><th>nu_eff_used_in_astrometry</th><th>pseudocolour</th><th>pseudocolour_error</th><th>ra_pseudocolour_corr</th><th>dec_pseudocolour_corr</th><th>parallax_pseudocolour_corr</th><th>pmra_pseudocolour_corr</th><th>pmdec_pseudocolour_corr</th><th>astrometric_matched_transits</th><th>visibility_periods_used</th><th>astrometric_sigma5d_max</th><th>matched_transits</th><th>new_matched_transits</th><th>matched_transits_removed</th><th>ipd_gof_harmonic_amplitude</th><th>ipd_gof_harmonic_phase</th><th>ipd_frac_multi_peak</th><th>ipd_frac_odd_win</th><th>ruwe</th><th>scan_direction_strength_k1</th><th>scan_direction_strength_k2</th><th>scan_direction_strength_k3</th><th>scan_direction_strength_k4</th><th>scan_direction_mean_k1</th><th>scan_direction_mean_k2</th><th>scan_direction_mean_k3</th><th>scan_direction_mean_k4</th><th>duplicated_source</th><th>phot_g_n_obs</th><th>phot_g_mean_flux</th><th>phot_g_mean_flux_error</th><th>phot_g_mean_flux_over_error</th><th>phot_g_mean_mag</th><th>phot_bp_n_obs</th><th>phot_bp_mean_flux</th><th>phot_bp_mean_flux_error</th><th>phot_bp_mean_flux_over_error</th><th>phot_bp_mean_mag</th><th>phot_rp_n_obs</th><th>phot_rp_mean_flux</th><th>phot_rp_mean_flux_error</th><th>phot_rp_mean_flux_over_error</th><th>phot_rp_mean_mag</th><th>phot_bp_rp_excess_factor</th><th>phot_bp_n_contaminated_transits</th><th>phot_bp_n_blended_transits</th><th>phot_rp_n_contaminated_transits</th><th>phot_rp_n_blended_transits</th><th>phot_proc_mode</th><th>bp_rp</th><th>bp_g</th><th>g_rp</th><th>radial_velocity</th><th>radial_velocity_error</th><th>rv_method_used</th><th>rv_nb_transits</th><th>rv_nb_deblended_transits</th><th>rv_visibility_periods_used</th><th>rv_expected_sig_to_noise</th><th>rv_renormalised_gof</th><th>rv_chisq_pvalue</th><th>rv_time_duration</th><th>rv_amplitude_robust</th><th>rv_template_teff</th><th>rv_template_logg</th><th>rv_template_fe_h</th><th>rv_atm_param_origin</th><th>vbroad</th><th>vbroad_error</th><th>vbroad_nb_transits</th><th>grvs_mag</th><th>grvs_mag_error</th><th>grvs_mag_nb_transits</th><th>rvs_spec_sig_to_noise</th><th>phot_variable_flag</th><th>l</th><th>b</th><th>ecl_lon</th><th>ecl_lat</th><th>in_qso_candidates</th><th>in_galaxy_candidates</th><th>non_single_star</th><th>has_xp_continuous</th><th>has_xp_sampled</th><th>has_rvs</th><th>has_epoch_photometry</th><th>has_epoch_rv</th><th>has_mcmc_gspphot</th><th>has_mcmc_msc</th><th>in_andromeda_survey</th><th>classprob_dsc_combmod_quasar</th><th>classprob_dsc_combmod_galaxy</th><th>classprob_dsc_combmod_star</th><th>teff_gspphot</th><th>teff_gspphot_lower</th><th>teff_gspphot_upper</th><th>logg_gspphot</th><th>logg_gspphot_lower</th><th>logg_gspphot_upper</th><th>mh_gspphot</th><th>mh_gspphot_lower</th><th>mh_gspphot_upper</th><th>distance_gspphot</th><th>distance_gspphot_lower</th><th>distance_gspphot_upper</th><th>azero_gspphot</th><th>azero_gspphot_lower</th><th>azero_gspphot_upper</th><th>ag_gspphot</th><th>ag_gspphot_lower</th><th>ag_gspphot_upper</th><th>ebpminrp_gspphot</th><th>ebpminrp_gspphot_lower</th><th>ebpminrp_gspphot_upper</th><th>libname_gspphot</th><th>x</th><th>y</th><th>z</th><th>htm20</th><th>cntr</th></tr></thead>
+<thead><tr><th></th><th></th><th></th><th></th><th>yr</th><th>deg</th><th>mas</th><th>deg</th><th>mas</th><th>mas</th><th>mas</th><th></th><th>mas / yr</th><th>mas / yr</th><th>mas / yr</th><th>mas / yr</th><th>mas / yr</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>mas</th><th></th><th></th><th></th><th>um**-1</th><th>um**-1</th><th>um**-1</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>mas</th><th></th><th></th><th></th><th></th><th>deg</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th></th><th></th><th>&apos;electron&apos;/s</th><th>&apos;electron&apos;/s</th><th></th><th>mag</th><th></th><th>&apos;electron&apos;/s</th><th>&apos;electron&apos;/s</th><th></th><th>mag</th><th></th><th>&apos;electron&apos;/s</th><th>&apos;electron&apos;/s</th><th></th><th>mag</th><th></th><th></th><th></th><th></th><th></th><th></th><th>mag</th><th>mag</th><th>mag</th><th>km / s</th><th>km / s</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>d</th><th>km / s</th><th>K</th><th>log(cm.s**-2)</th><th>&apos;dex&apos;</th><th></th><th>km / s</th><th>km / s</th><th></th><th>mag</th><th>mag</th><th></th><th></th><th></th><th>deg</th><th>deg</th><th>deg</th><th>deg</th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th></th><th>K</th><th>K</th><th>K</th><th>log(cm.s**-2)</th><th>log(cm.s**-2)</th><th>log(cm.s**-2)</th><th>&apos;dex&apos;</th><th>&apos;dex&apos;</th><th>&apos;dex&apos;</th><th>pc</th><th>pc</th><th>pc</th><th>mag</th><th>mag</th><th>mag</th><th>mag</th><th>mag</th><th>mag</th><th>mag</th><th>mag</th><th>mag</th><th></th><th></th><th></th><th></th><th></th><th></th></tr></thead>
+<thead><tr><th>int64</th><th>object</th><th>int64</th><th>int64</th><th>float64</th><th>float64</th><th>float32</th><th>float64</th><th>float32</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th><th>float64</th><th>float32</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int64</th><th>int64</th><th>int64</th><th>int64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int16</th><th>int16</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int32</th><th>int32</th><th>float32</th><th>int32</th><th>int32</th><th>int32</th><th>float32</th><th>float32</th><th>int16</th><th>int16</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int16</th><th>int64</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th><th>int64</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th><th>int64</th><th>float64</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int32</th><th>int32</th><th>int32</th><th>int32</th><th>int16</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int16</th><th>int64</th><th>int16</th><th>int16</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>int16</th><th>float32</th><th>float32</th><th>int16</th><th>float32</th><th>float32</th><th>int16</th><th>float32</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>float64</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>int16</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>float32</th><th>object</th><th>float64</th><th>float64</th><th>float64</th><th>int64</th><th>int64</th></tr></thead>
+<tr><td>1636148068921376768</td><td>Gaia DR3 1551990800393575296</td><td>1551990800393575296</td><td>1698417741</td><td>2016.000</td><td>202.50972167052</td><td>3.1427</td><td>47.28180675770</td><td>2.6580</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>0.2204</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>235</td><td>0</td><td>231</td><td>4</td><td>18.3835</td><td>883.7795</td><td>20.329</td><td>29.1519</td><td>3</td><td>0</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>31</td><td>19</td><td>6.718835</td><td>40</td><td>19</td><td>6</td><td>0.134</td><td>152.096</td><td>3</td><td>5</td><td>--</td><td>0.067</td><td>0.240</td><td>0.091</td><td>0.477</td><td>-19.478</td><td>-48.507</td><td>26.081</td><td>19.513</td><td>1</td><td>269</td><td>70.19075</td><td>1.16345</td><td>60.32980</td><td>21.071667</td><td>26</td><td>435.58984</td><td>34.62151</td><td>12.58148</td><td>18.740849</td><td>27</td><td>1113.83745</td><td>44.60405</td><td>24.97167</td><td>17.130840</td><td>22.075</td><td>0</td><td>26</td><td>0</td><td>27</td><td>0</td><td>1.610008</td><td>-2.330818</td><td>3.940826</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>NOT_AVAILABLE</td><td>104.87965166073</td><td>68.47054500414</td><td>175.07881168254</td><td>51.02154626180</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000000</td><td>1.000000</td><td>0.000000</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td></td><td>-0.6267093443259585</td><td>-0.2597161003974418</td><td>0.7346992207215638</td><td>15178341611328</td><td>107879285</td></tr>
+<tr><td>1636148068921376768</td><td>Gaia DR3 1551990869113804928</td><td>1551990869113804928</td><td>137106162</td><td>2016.000</td><td>202.48974943560</td><td>1.8723</td><td>47.29579813224</td><td>1.8509</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>0.1877</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>346</td><td>0</td><td>331</td><td>15</td><td>32.6293</td><td>2068.2131</td><td>18.295</td><td>361.5677</td><td>3</td><td>0</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>43</td><td>23</td><td>4.717946</td><td>54</td><td>54</td><td>0</td><td>0.135</td><td>155.429</td><td>3</td><td>0</td><td>--</td><td>0.062</td><td>0.211</td><td>0.093</td><td>0.376</td><td>-123.835</td><td>-61.784</td><td>47.434</td><td>18.004</td><td>0</td><td>398</td><td>92.68340</td><td>0.97559</td><td>95.00217</td><td>20.769861</td><td>44</td><td>201.62041</td><td>6.95961</td><td>28.97005</td><td>19.577206</td><td>47</td><td>504.82565</td><td>14.09779</td><td>35.80884</td><td>17.990042</td><td>7.622</td><td>0</td><td>4</td><td>0</td><td>2</td><td>0</td><td>1.587164</td><td>-1.192656</td><td>2.779819</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>NOT_AVAILABLE</td><td>104.92886012430</td><td>68.46325997391</td><td>175.04833646548</td><td>51.02498622390</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000000</td><td>1.000000</td><td>0.000000</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td></td><td>-0.6266340539587697</td><td>-0.2594289900675147</td><td>0.7348648593665009</td><td>15178342074461</td><td>107879286</td></tr>
+<tr><td>1636148068921376768</td><td>Gaia DR3 1551989151124352384</td><td>1551989151124352384</td><td>1448715265</td><td>2016.000</td><td>202.46749360651</td><td>0.7074</td><td>47.23355411859</td><td>0.8633</td><td>0.4591</td><td>1.0860</td><td>0.4227</td><td>3.751</td><td>2.321</td><td>0.859</td><td>-2.947</td><td>1.246</td><td>0.2417</td><td>-0.2747</td><td>0.0099</td><td>0.0156</td><td>-0.1675</td><td>-0.0321</td><td>0.1470</td><td>-0.0105</td><td>-0.2051</td><td>0.2244</td><td>400</td><td>0</td><td>398</td><td>2</td><td>14.3706</td><td>999.9847</td><td>7.521</td><td>18.8761</td><td>95</td><td>0</td><td>--</td><td>1.3207</td><td>0.2343</td><td>0.096</td><td>0.001</td><td>-0.043</td><td>-0.036</td><td>0.036</td><td>47</td><td>27</td><td>1.771012</td><td>54</td><td>15</td><td>0</td><td>0.050</td><td>79.475</td><td>0</td><td>0</td><td>1.554</td><td>0.117</td><td>0.282</td><td>0.092</td><td>0.263</td><td>-73.635</td><td>-68.033</td><td>43.317</td><td>17.061</td><td>0</td><td>437</td><td>129.48197</td><td>0.86140</td><td>150.31548</td><td>20.406843</td><td>44</td><td>176.28786</td><td>9.40827</td><td>18.73755</td><td>19.722986</td><td>43</td><td>168.47635</td><td>11.94208</td><td>14.10779</td><td>19.181549</td><td>2.663</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td>0.541437</td><td>-0.683857</td><td>1.225294</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>NOT_AVAILABLE</td><td>104.89763563669</td><td>68.52627901125</td><td>175.08661183302</td><td>50.96563896407</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.010979</td><td>0.988716</td><td>0.000305</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td></td><td>-0.6274721425875123</td><td>-0.2594904984921579</td><td>0.7341276397663611</td><td>15178343462408</td><td>107878530</td></tr>
+<tr><td>1636148068921376768</td><td>Gaia DR3 1551990422434726912</td><td>1551990422434726912</td><td>1128079731</td><td>2016.000</td><td>202.49350059140</td><td>1.0200</td><td>47.23474091461</td><td>1.3465</td><td>3.3778</td><td>1.6813</td><td>2.0091</td><td>3.851</td><td>-0.457</td><td>1.234</td><td>-3.824</td><td>1.848</td><td>0.1421</td><td>-0.0231</td><td>0.0208</td><td>0.0582</td><td>-0.2354</td><td>0.0631</td><td>0.1002</td><td>-0.0751</td><td>-0.2434</td><td>0.0707</td><td>292</td><td>0</td><td>285</td><td>7</td><td>10.1330</td><td>629.2680</td><td>9.752</td><td>12.4339</td><td>95</td><td>0</td><td>--</td><td>1.3964</td><td>0.3459</td><td>-0.015</td><td>0.011</td><td>-0.019</td><td>-0.026</td><td>0.051</td><td>35</td><td>22</td><td>2.587916</td><td>40</td><td>15</td><td>1</td><td>0.047</td><td>0.379</td><td>5</td><td>2</td><td>1.457</td><td>0.216</td><td>0.273</td><td>0.233</td><td>0.455</td><td>-91.685</td><td>-78.693</td><td>56.194</td><td>16.038</td><td>0</td><td>304</td><td>95.04431</td><td>1.06523</td><td>89.22392</td><td>20.742552</td><td>21</td><td>409.49003</td><td>40.89261</td><td>10.01379</td><td>18.807934</td><td>19</td><td>373.32835</td><td>49.90948</td><td>7.48011</td><td>18.317669</td><td>8.236</td><td>0</td><td>19</td><td>0</td><td>18</td><td>0</td><td>0.490265</td><td>-1.934618</td><td>2.424883</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>NOT_AVAILABLE</td><td>104.85488203811</td><td>68.51802069962</td><td>175.10828208162</td><td>50.97690975519</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000000</td><td>0.999661</td><td>0.000339</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td></td><td>-0.6273402436330574</td><td>-0.2597694683908436</td><td>0.7341417043121544</td><td>15178343467668</td><td>107879203</td></tr>
+<tr><td>1636148068921376768</td><td>Gaia DR3 1551990422434680192</td><td>1551990422434680192</td><td>1210092823</td><td>2016.000</td><td>202.49517901439</td><td>0.8403</td><td>47.23566424433</td><td>0.9154</td><td>2.5706</td><td>1.2725</td><td>2.0202</td><td>2.060</td><td>-0.899</td><td>0.955</td><td>-1.854</td><td>1.164</td><td>0.0381</td><td>-0.1548</td><td>0.0253</td><td>0.1369</td><td>0.0064</td><td>0.0885</td><td>0.3259</td><td>0.0108</td><td>-0.2607</td><td>0.0047</td><td>316</td><td>0</td><td>304</td><td>12</td><td>9.3054</td><td>634.2436</td><td>7.273</td><td>26.8889</td><td>95</td><td>0</td><td>--</td><td>1.8719</td><td>0.2623</td><td>0.052</td><td>-0.052</td><td>-0.058</td><td>-0.085</td><td>0.058</td><td>39</td><td>24</td><td>1.672641</td><td>57</td><td>37</td><td>5</td><td>0.120</td><td>6.600</td><td>10</td><td>3</td><td>1.403</td><td>0.210</td><td>0.065</td><td>0.111</td><td>0.422</td><td>-132.667</td><td>-77.635</td><td>-52.016</td><td>14.250</td><td>0</td><td>422</td><td>126.70050</td><td>1.37700</td><td>92.01173</td><td>20.430422</td><td>39</td><td>432.30281</td><td>34.76094</td><td>12.43645</td><td>18.749071</td><td>37</td><td>446.68905</td><td>38.50678</td><td>11.60027</td><td>18.122883</td><td>6.938</td><td>0</td><td>39</td><td>0</td><td>37</td><td>0</td><td>0.626188</td><td>-1.681351</td><td>2.307539</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>NOT_AVAILABLE</td><td>104.85306468536</td><td>68.51671366282</td><td>175.10889577396</td><td>50.97832467563</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0.000000</td><td>0.999981</td><td>0.000019</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td>--</td><td></td><td>-0.6273217029796783</td><td>-0.2597833190242875</td><td>0.7341526463395752</td><td>15178343468893</td><td>107879199</td></tr>
+</table></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[6]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tbl_stream</span> <span class="o">=</span> <span class="n">io</span><span class="o">.</span><span class="n">BytesIO</span><span class="p">()</span>
+<span class="n">gaia_galaxy_tbl</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">tbl_stream</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s1">'votable'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt empty docutils container">
+</div>
+<div class="output_area stderr docutils container">
+<div class="highlight"><pre>
+WARNING: W50: ?:?:?: W50: Invalid unit string &#39;um**-1&#39; [astropy.io.votable.tree]
+WARNING: W50: ?:?:?: W50: Invalid unit string &#39;&#39;electron&#39;/s&#39; [astropy.io.votable.tree]
+WARNING: W50: ?:?:?: W50: Invalid unit string &#39;log(cm.s**-2)&#39; [astropy.io.votable.tree]
+WARNING: W50: ?:?:?: W50: Invalid unit string &#39;&#39;dex&#39;&#39; [astropy.io.votable.tree]
+</pre></div></div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">show_table</span><span class="p">(</span><span class="n">file_input</span><span class="o">=</span><span class="n">tbl_stream</span><span class="p">,</span>
+              <span class="n">tbl_id</span><span class="o">=</span><span class="n">tbl_id_gaia</span><span class="o">+</span><span class="s1">'-galaxy'</span><span class="p">,</span>
+              <span class="n">title</span><span class="o">=</span><span class="s1">'Gaia Galaxy Catalog'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[7]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+</section>
+<section id="From-an-S3-URL">
+<h3>From an S3 URL<a class="headerlink" href="#From-an-S3-URL" title="Link to this heading">#</a></h3>
+<p>You can also specify an <code class="docutils literal notranslate"><span class="pre">s3://</span></code> URL of any table in a public cloud (AWS S3) bucket. Here we use the table of sources detected in the WISE all-sky image of M51 that the cutout above is taken from, available in <a class="reference external" href="https://irsa.ipac.caltech.edu/cloud_access/">IRSA’s cloud data</a>:</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[8]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tbl_url_wise_s3</span> <span class="o">=</span> <span class="s1">'s3://nasa-irsa-wise/wise/allsky/images/4band_p1bm_frm/9a/05379a/141/05379a141-fflag-1b.tbl'</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tbl_id_wise</span> <span class="o">=</span> <span class="s1">'wise-sources'</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">show_table</span><span class="p">(</span><span class="n">file_input</span><span class="o">=</span><span class="n">tbl_url_wise_s3</span><span class="p">,</span>
+              <span class="n">tbl_id</span><span class="o">=</span><span class="n">tbl_id_wise</span><span class="p">,</span>
+              <span class="n">title</span><span class="o">=</span><span class="s1">'WISE Frame Sources'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[9]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Remote files, whether from <code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> or <code class="docutils literal notranslate"><span class="pre">s3://</span></code> URLs, are retrieved by the Firefly server, not your Python session. Firefly accesses S3 anonymously, so an <code class="docutils literal notranslate"><span class="pre">s3://</span></code> URL must point to a publicly readable object.</p>
+</div>
+</section>
+<section id="From-an-HTTP-URL">
+<h3>From an HTTP URL<a class="headerlink" href="#From-an-HTTP-URL" title="Link to this heading">#</a></h3>
+<p>You can also specify an <code class="docutils literal notranslate"><span class="pre">http(s)://</span></code> URL of any table, including a query to a web service. Here we use an IRSA TAP query to retrieve a 2MASS catalog for 0.125 degree cone at M51.</p>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[10]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tbl_url_2mass</span> <span class="o">=</span> <span class="s2">"http://irsa.ipac.caltech.edu/TAP/sync?FORMAT=IPAC_TABLE&amp;QUERY=SELECT+*+FROM+fp_psc+WHERE+CONTAINS(POINT('J2000',ra,dec),CIRCLE('J2000',202.4841667,47.23055556,0.125))=1"</span>
+</pre></div>
+</div>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tbl_id_2mass</span> <span class="o">=</span> <span class="s1">'2mass-catalog'</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">show_table</span><span class="p">(</span><span class="n">file_input</span><span class="o">=</span><span class="n">tbl_url_2mass</span><span class="p">,</span>
+              <span class="n">tbl_id</span><span class="o">=</span><span class="n">tbl_id_2mass</span><span class="p">,</span>
+              <span class="n">title</span><span class="o">=</span><span class="s1">'2MASS Catalog'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[11]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Modify-the-displayed-table">
+<h2>Modify the displayed table<a class="headerlink" href="#Modify-the-displayed-table" title="Link to this heading">#</a></h2>
+<p>After displaying a table in Firefly, you can apply filters, sorting, and change display options by <code class="docutils literal notranslate"><span class="pre">tbl_id</span></code>.</p>
+<section id="Sorting-by-a-column">
+<h3>Sorting by a column<a class="headerlink" href="#Sorting-by-a-column" title="Link to this heading">#</a></h3>
+<p>You can sort the table by a column in ascending (<code class="docutils literal notranslate"><span class="pre">ASC</span></code>) or descending (<code class="docutils literal notranslate"><span class="pre">DESC</span></code>) order:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">sort_table_column</span><span class="p">(</span><span class="n">tbl_id</span><span class="o">=</span><span class="n">tbl_id_2mass</span><span class="p">,</span>  <span class="c1"># note: we use the table id we defined above</span>
+                     <span class="n">column_name</span><span class="o">=</span><span class="s1">'j_m'</span><span class="p">,</span> <span class="n">sort_direction</span><span class="o">=</span><span class="s1">'ASC'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[12]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+</section>
+<section id="Filtering-the-rows">
+<h3>Filtering the rows<a class="headerlink" href="#Filtering-the-rows" title="Link to this heading">#</a></h3>
+<p>Filters can be specified as an SQL WHERE clause-like string with column names quoted:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">apply_table_filters</span><span class="p">(</span><span class="n">tbl_id</span><span class="o">=</span><span class="n">tbl_id_2mass</span><span class="p">,</span>
+                       <span class="n">filters</span><span class="o">=</span><span class="s1">'"j_m"&lt;15 and "j_cmsig"&lt;0.05'</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[13]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can see these filters in the table display. The catalog markers on the image also reduce in number as well as the active chart updates too.</p>
+</div>
+<p>To remove the filters:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">apply_table_filters</span><span class="p">(</span><span class="n">tbl_id</span><span class="o">=</span><span class="n">tbl_id_2mass</span><span class="p">,</span> <span class="n">filters</span><span class="o">=</span><span class="s1">''</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[14]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+</section>
+<section id="Changing-the-display-options">
+<h3>Changing the display options<a class="headerlink" href="#Changing-the-display-options" title="Link to this heading">#</a></h3>
+<p>You can change the display options of a table that is already shown, using its <code class="docutils literal notranslate"><span class="pre">tbl_id</span></code>. These are the same options that <code class="docutils literal notranslate"><span class="pre">show_table</span></code> accepts in its <code class="docutils literal notranslate"><span class="pre">options</span></code> parameter, passed as keyword arguments. Only the options you pass are changed. For example, to hide the filter row and column types, and to turn off row selection:</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>A few options, such as <code class="docutils literal notranslate"><span class="pre">removable</span></code> and <code class="docutils literal notranslate"><span class="pre">pageSize</span></code>, can only be set when the table is added using <code class="docutils literal notranslate"><span class="pre">show_table</span></code>. See <a class="reference internal" href="../api/firefly_client.FireflyClient.html#firefly_client.FireflyClient.set_table_options"><span class="std std-ref">set_table_options</span></a> for details.</p>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">set_table_options</span><span class="p">(</span><span class="n">tbl_id</span><span class="o">=</span><span class="n">tbl_id_2mass</span><span class="p">,</span>
+                     <span class="n">showFilters</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">showTypes</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">selectable</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[15]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+</section>
+</section>
+<section id="Tweaking-the-table-display-parameters">
+<h2>Tweaking the table display parameters<a class="headerlink" href="#Tweaking-the-table-display-parameters" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">show_table</span></code> method offers several parameters other than the ones we used above, to control how to display the table.</p>
+<section id="Load-table-without-displaying-it">
+<h3>Load table without displaying it<a class="headerlink" href="#Load-table-without-displaying-it" title="Link to this heading">#</a></h3>
+<p>By default, <code class="docutils literal notranslate"><span class="pre">show_table</span></code> loads the provided table and displays it in a table viewer. If it is desired to overlay the table on an image, or to make plots from it without showing the table in the viewer, you can set the <code class="docutils literal notranslate"><span class="pre">visible</span></code> parameter to False.</p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This is especially useful for loading a MOC file (a single-column table) since you only want to overlay the MOC map on the HiPS image without displaying the table. See <a class="reference internal" href="displaying-hips.html"><span class="doc">Overlay MOC on HiPS</span></a></p>
+</div>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">tbl_url_spitzer</span> <span class="o">=</span> <span class="s2">"https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query?outfmt=1&amp;catalog=slphotdr4&amp;objstr=202.484167d+47.230556d+eq+j2000&amp;spatial=Cone&amp;radius=240"</span>
+<span class="n">fc</span><span class="o">.</span><span class="n">show_table</span><span class="p">(</span><span class="n">file_input</span><span class="o">=</span><span class="n">tbl_url_spitzer</span><span class="p">,</span>
+              <span class="n">title</span><span class="o">=</span><span class="s1">'Spitzer catalog'</span><span class="p">,</span>
+              <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[16]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>It may take some time to load this catalog table, and since there’s no feedback from the table display, look for the spinner on the top left of the image display.</p>
+</div>
+</section>
+<section id="Display-table-without-catalog-overlay">
+<h3>Display table without catalog overlay<a class="headerlink" href="#Display-table-without-catalog-overlay" title="Link to this heading">#</a></h3>
+<p>If the table contains celestial coordinates recognized by Firefly, the catalog overlay will appear by default on the displayed image. But if you specifically do not want the table overlaid on the image, you can set the <code class="docutils literal notranslate"><span class="pre">is_catalog</span></code> parameter to False</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">show_table</span><span class="p">(</span><span class="n">file_input</span><span class="o">=</span><span class="n">tbl_url_spitzer</span><span class="p">,</span>
+              <span class="n">title</span><span class="o">=</span><span class="s1">'Spitzer: no overlay'</span><span class="p">,</span>
+              <span class="n">is_catalog</span><span class="o">=</span><span class="kc">False</span>
+              <span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[17]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+</section>
+<section id="Set-display-options-when-showing-the-table">
+<h3>Set display options when showing the table<a class="headerlink" href="#Set-display-options-when-showing-the-table" title="Link to this heading">#</a></h3>
+<p>You can set display options of the table UI in the same <code class="docutils literal notranslate"><span class="pre">show_table</span></code> call, by passing a dictionary to the <code class="docutils literal notranslate"><span class="pre">options</span></code> parameter. This is also the only way to set options like <code class="docutils literal notranslate"><span class="pre">removable</span></code> that can’t be changed later with <code class="docutils literal notranslate"><span class="pre">set_table_options</span></code> (see <a class="reference internal" href="#Changing-the-display-options"><span class="std std-ref">Changing the display options</span></a>). For example, to hide the column units and to make the table non-removable:</p>
+<div class="nbinput docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fc</span><span class="o">.</span><span class="n">show_table</span><span class="p">(</span><span class="n">file_input</span><span class="o">=</span><span class="n">tbl_url_spitzer</span><span class="p">,</span>
+              <span class="n">tbl_id</span><span class="o">=</span><span class="s1">'spitzer-catalog'</span><span class="p">,</span>
+              <span class="n">title</span><span class="o">=</span><span class="s1">'Spitzer: custom display'</span><span class="p">,</span>
+              <span class="n">options</span><span class="o">=</span><span class="p">{</span><span class="s1">'showUnits'</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">'removable'</span><span class="p">:</span> <span class="kc">False</span><span class="p">})</span>
+</pre></div>
+</div>
+</div>
+<div class="nboutput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
+</pre></div>
+</div>
+<div class="output_area docutils container">
+<div class="highlight"><pre>
+{&#39;success&#39;: True}
+</pre></div></div>
+</div>
+<div class="nbinput nblast docutils container">
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
+</pre></div>
+</div>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span>
+</pre></div>
+</div>
+</div>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="overlaying-regions.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Visualizing Regions on Images</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="charting.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Visualizing tables as Charts</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Setup">Setup</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Display-a-Table">Display a Table</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#From-a-local-file">From a local file</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#From-an-in-memory-file-like-object">From an in-memory file-like object</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#From-an-S3-URL">From an S3 URL</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#From-an-HTTP-URL">From an HTTP URL</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Modify-the-displayed-table">Modify the displayed table</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Sorting-by-a-column">Sorting by a column</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Filtering-the-rows">Filtering the rows</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Changing-the-display-options">Changing the display options</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#Tweaking-the-table-display-parameters">Tweaking the table display parameters</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Load-table-without-displaying-it">Load table without displaying it</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Display-table-without-catalog-overlay">Display table without catalog overlay</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#Set-display-options-when-showing-the-table">Set display options when showing the table</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/usage/viewing-tables.ipynb">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, Caltech/IPAC Firefly Developers.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item"><p class="last-updated">
+  Last updated on Dec 21, 2026.
+  <br/>
+</p></div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 7.4.7.
+    <br/>
+  </p>
+</div>
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.17.1.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
