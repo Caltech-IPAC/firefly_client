@@ -11,9 +11,10 @@ firefly_client is the Python API for [Firefly](https://github.com/Caltech-IPAC/f
 - `firefly_client/firefly_client.py` — the `FireflyClient` class; nearly all public API
 - `firefly_client/fc_utils.py` — `ACTION_DICT` (client key → Firefly action type)
 - `firefly_client/_server_compat.py` — `MIN_SERVER_VERSION` and the server dependency log
-- `docs/usage/*.ipynb` — user-facing guides, rendered into the Sphinx site
-- `examples/reference-guide.ipynb` — a comprehensive tour of most of the API; `examples/development_tests/` — notebooks for testing against a live server
-- `.github/workflows/` — docs publishing: PR previews at `/pr/<n>/`, master at `/latest/`, stable on release
+- `docs/usage/*.ipynb` — user-facing guides, executed and rendered by every docs build; `docs/usage/reference-guide.ipynb` is a comprehensive tour of most of the API
+- `examples/` — unmaintained demos and scratch notebooks: rendered in the docs (through the `docs/usage/examples` symlink) from their stored outputs, never executed; `examples/development_tests/` — notebooks for testing against a live server (not in the docs)
+- `tests/` — unit tests, including payload tests per feature area (`test_images.py`, `test_tables.py`, ...) sharing the mocked `fc` fixture in `conftest.py`
+- `.github/workflows/` — pytest on PRs and master; docs publishing: PR previews at `/pr/<n>/`, master at `/latest/`, stable on release, plus a weekly build-only run
 
 ## Setup, test, docs
 
@@ -21,10 +22,11 @@ Run everything in a Python environment with an editable install (`pip install -e
 
 ```shell
 pytest tests/
-cd docs && make clean && make html   # needs pandoc
+cd docs && make clean && make html   # needs pandoc and network access; executes docs/usage notebooks (a few minutes)
+cd docs && NBSPHINX_EXECUTE=never make html   # quick build without executing (no notebook outputs)
 ```
 
-To check docstring warnings, compare the build's warnings before and after the change.
+To check docstring warnings, compare the build's warnings before and after the change. The docs build executes the `docs/usage` notebooks against the public IRSA Viewer, so a notebook that raises fails it; that only catches exceptions, since dispatched actions return success without waiting for the viewer, so still check what the viewer shows (see below).
 
 Live tests need a Firefly server: `FireflyClient.make_client(url)`, where `url` defaults to `$FIREFLY_URL` or `http://localhost:8080/firefly` (a local Firefly build). Restart the notebook kernel to pick up code changes.
 
@@ -34,7 +36,7 @@ Live tests need a Firefly server: `FireflyClient.make_client(url)`, where `url` 
 - **Pass server options through.** Don't hardcode server knowledge (option lists, validation, which options apply when) in client logic, because it drifts. Document it in docstrings and link to Firefly's source/JSDoc instead. Validate client-side only for plain usage errors. The same goes for defaults: leave an option unset so the server's default applies (matching the UI), rather than overriding it in the client; users can change it through the API. Likewise, make a parameter required only if the server fails without it: check by sending the action without it to a running server.
 - **Follow existing patterns.** Name new methods after their existing siblings (`show_*`, `set_*`). Name new `ACTION_DICT` keys for what the client does, close to the method name (e.g. `AlignImages` for `align_images`), not after the Firefly action.
 - **Propose a plan before changing public API.** A new method, parameter or name is hard to take back once released, so confirm the design first. Keep scope tight: list what's deferred instead of folding it in, and if the agreed behavior needs a Firefly change, propose a separate ticket for it.
-- **A feature isn't done until its docs are.** A change usually touches the code, numpydoc docstrings, unit tests, the relevant `docs/usage` notebook, and `examples/reference-guide.ipynb` if the feature belongs in the tour. Downstream notebooks may need updates too, so flag them: mainly [IRSA tutorials](https://github.com/Caltech-IPAC/irsa-tutorials), and also Fornax and Rubin demo notebooks as relevant. When a change alters existing behavior (e.g. a default), also update the docstrings of other methods it affects, fix notebook text its outputs now contradict, and flag it for release notes.
+- **A feature isn't done until its docs are.** A change usually touches the code, numpydoc docstrings, unit tests, the relevant `docs/usage` notebook, and `docs/usage/reference-guide.ipynb` if the feature belongs in the tour. Downstream notebooks may need updates too, so flag them: mainly [IRSA tutorials](https://github.com/Caltech-IPAC/irsa-tutorials), and also Fornax and Rubin demo notebooks as relevant. When a change alters existing behavior (e.g. a default), also update the docstrings of other methods it affects, fix notebook text its outputs now contradict, and flag it for release notes.
 - **Verify live.** Prove behavior with a raw call or a notebook cell against a running server before calling it done, and give the user a cell to check it in the UI. If something looks wrong in a live run, compare against a baseline (the same steps with the old behavior, on a separate channel) before blaming or clearing the change.
 
 ## Testing against a live server
@@ -47,11 +49,11 @@ Live tests need a Firefly server: `FireflyClient.make_client(url)`, where `url` 
 ## Conventions
 
 - Docstrings are numpydoc and user-facing: say what users need (accepted inputs, caveats), not implementation details.
-- Tests: plain functions with `pytest.mark.parametrize` tables; mock `FireflyClient` server calls rather than needing a server.
+- Tests: plain functions with `pytest.mark.parametrize` tables; mock `FireflyClient` server calls rather than needing a server. When a method's payload changes on purpose, update its expected payload in the payload tests; assert the literal Firefly action type, not an `ACTION_DICT` lookup.
 - Notebook examples use small public data (e.g. IRSA's public S3 buckets) and mention when a file is large or slow to load.
-- Commit notebooks with outputs saved. After re-running one, keep only meaningful output changes: restore the kernelspec `display_name` and random HTML ids (e.g. table ids), and remove stray empty cells and temporary edits.
+- Commit `docs/usage` notebooks without outputs (`jupyter nbconvert --clear-output --inplace <notebook>`): the docs build generates them, and a test enforces it. Still run a changed notebook cell by cell against the viewer before committing (see above). For `examples/` notebooks, which keep their outputs, keep only meaningful output changes: restore random HTML ids (e.g. table ids). In any notebook, restore the kernelspec `display_name` and remove stray empty cells and temporary edits.
 - Choose example parameters (stretch, color map, zoom) that give a sound, good-looking result by comparing a few in the viewer. Keep `docs/usage` and reference notebooks focused on the API; scientific explanation usually belongs in downstream tutorials.
-- `examples/reference-guide.ipynb` doesn't need to cover every method or option. `docs/usage` notebooks go into detail on one topic. Shared examples can start from the same cells, but adapt each to its notebook rather than keeping them verbatim copies.
+- `docs/usage/reference-guide.ipynb` doesn't need to cover every method or option. `docs/usage` notebooks go into detail on one topic. Shared examples can start from the same cells, but adapt each to its notebook rather than keeping them verbatim copies.
 - Add short comments where the reason isn't obvious; don't narrate the code.
 
 ## Server compatibility
