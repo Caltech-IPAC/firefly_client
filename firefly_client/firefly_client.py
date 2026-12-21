@@ -464,7 +464,7 @@ class FireflyClient:
         Normally this method will be called without any parameters.
 
         Parameters
-        -------------
+        ----------
         channel : `str`, optional
             A different channel string than the default.
 
@@ -2181,7 +2181,7 @@ class FireflyClient:
             ID of the region layer where the region entries are removed from.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}.
         """
@@ -2213,7 +2213,7 @@ class FireflyClient:
             File to get the mask from. The mask will be taken from the original file if not specified.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}.
         """
@@ -2241,7 +2241,7 @@ class FireflyClient:
             ID of the mask layer to be removed.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}
         """
@@ -2266,7 +2266,7 @@ class FireflyClient:
             For e.g. '("ra" > 185 AND "ra" < 185.1) OR ("dec" > 15 AND "dec" < 15.1) AND "band" IN (1,2)'.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}
         """
@@ -2289,7 +2289,7 @@ class FireflyClient:
             'ASC' for ascending, and 'DESC' for descending. Default is ''.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}
         """
@@ -2346,7 +2346,7 @@ class FireflyClient:
             for all the supported options.
 
         Returns
-        --------
+        -------
         out : `dict`
             Status of the request, like {'success': True}
 
