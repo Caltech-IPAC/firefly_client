@@ -26,7 +26,7 @@ cd docs && make clean && make html   # needs pandoc and network access; executes
 cd docs && NBSPHINX_EXECUTE=never make html   # quick build without executing (no notebook outputs)
 ```
 
-To check docstring warnings, compare the build's warnings before and after the change. The docs build executes the `docs/usage` notebooks against the public IRSA Viewer, so a notebook that raises fails it; that only catches exceptions, since dispatched actions return success without waiting for the viewer, so still check what the viewer shows (see below).
+The docs build has no Sphinx warnings, so any warning it prints comes from your change (docstrings are rendered with numpydoc). The docs build executes the `docs/usage` notebooks against the public IRSA Viewer, so a notebook that raises fails it; that only catches exceptions, since dispatched actions return success without waiting for the viewer, so still check what the viewer shows (see below).
 
 Live tests need a Firefly server: `FireflyClient.make_client(url)`, where `url` defaults to `$FIREFLY_URL` or `http://localhost:8080/firefly` (a local Firefly build). Restart the notebook kernel to pick up code changes.
 

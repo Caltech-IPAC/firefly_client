@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools >= 64.0"]
+requires = ["setuptools >= 77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -10,7 +10,8 @@ authors = [
     {name = "IPAC Firefly Developers"}
 ]
 readme = "README.md"
-license = {file = "License.txt"}
+license = "BSD-3-Clause"
+license-files = ["License.txt"]
 requires-python = ">=3.10"
 dependencies = [
     "websocket-client",
@@ -50,6 +51,7 @@ tests = [
 docs = [
     "Sphinx>=7.3,<8.0",
     "sphinx-automodapi",
+    "numpydoc",
     "pydata-sphinx-theme",
     "myst-parser",
     "nbsphinx",

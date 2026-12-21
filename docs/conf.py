@@ -21,6 +21,7 @@ author = 'Caltech/IPAC Firefly Developers'
 
 extensions = [
     'sphinx_automodapi.automodapi',
+    'numpydoc', # renders the numpydoc sections (Parameters, Returns, ...) of docstrings
     'myst_parser',
     'nbsphinx',
     'script_pages', # custom extension for auto-generating RST files for examples/*.py scripts
@@ -65,6 +66,9 @@ html_theme_options = {
 
 # -- Options for extensions -------------------------------------------------
 myst_heading_anchors = 3
+
+# automodapi already lists the class members, so don't add numpydoc's own table
+numpydoc_show_class_members = False
 
 # nbsphinx configuration: render notebooks and Python scripts
 # Execute the usage notebooks (committed without outputs) on every build, so a

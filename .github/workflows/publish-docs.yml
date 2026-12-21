@@ -52,12 +52,6 @@ jobs:
           python-version: '3.10'
           cache: 'pip'
 
-      - name: Create environment
-        run: |
-          pip install --upgrade pip
-          python -m venv .venv
-          source .venv/bin/activate
-
       - name: Install the package with docs dependencies
         run: pip install -e .[docs]
 
