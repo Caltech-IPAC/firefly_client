@@ -1,25 +1,6 @@
 import io
-from unittest.mock import MagicMock
 
 import pytest
-
-from firefly_client import FireflyClient
-
-
-@pytest.fixture
-def fc():
-    """FireflyClient instance without connecting to a server; uploads are mocked."""
-    client = object.__new__(FireflyClient)
-    client.upload_file = MagicMock(return_value='${upload-dir}/local.fits')
-    client.upload_data = MagicMock(return_value='${upload-dir}/stream')
-    return client
-
-
-@pytest.fixture
-def local_file(tmp_path):
-    path = tmp_path / 'local.fits'
-    path.write_bytes(b'')
-    return str(path)
 
 
 @pytest.mark.parametrize('url', [
@@ -75,3 +56,24 @@ def test_title_from_file(fc, file_input, expected):
 
 def test_title_from_local_file(fc, local_file):
     assert fc.get_title_from_file(local_file) == 'local.fits'
+
+
+@pytest.mark.parametrize('kwargs, expected_payload', [
+    # Title comes from the URL's file name
+    ({'file_input': 'https://example.com/data/image.fits'},
+     {'url': 'https://example.com/data/image.fits', 'immediate': True, 'displayName': 'image.fits'}),
+    ({'file_input': 'https://example.com/data/image.fits', 'preview_metadata': True, 'title': 'My image'},
+     {'url': 'https://example.com/data/image.fits', 'immediate': False, 'displayName': 'My image'}),
+    # No title can be derived from a server file reference
+    ({'file_input': '${upload-dir}/data.fits'},
+     {'fileOnServer': '${upload-dir}/data.fits', 'immediate': True, 'displayName': None}),
+])
+def test_show_data_payload(fc, kwargs, expected_payload):
+    assert fc.show_data(**kwargs) == {'success': True}
+    fc.dispatch.assert_called_once_with('app_data.externalUpload', expected_payload)
+
+
+def test_show_data_local_file_uploaded(fc, local_file):
+    fc.show_data(local_file)
+    fc.dispatch.assert_called_once_with('app_data.externalUpload', {
+        'fileOnServer': '${upload-dir}/local.fits', 'immediate': True, 'displayName': 'local.fits'})
