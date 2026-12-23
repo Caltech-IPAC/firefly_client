@@ -1222,6 +1222,114 @@ class FireflyClient:
         payload = {'request': tbl_req, 'hlRowIdx': 0}
         return self.dispatch(ACTION_DICT['FetchTable'], payload)
 
+    def show_spectrum(self, file_input, spectral_col=None, flux_col=None, flux_err_col=None, redshift=None,
+                      meta=None, **kwargs):
+        """
+        Show a table as a spectrum.
+
+        Firefly plots a table as a spectrum when it follows the
+        `IVOA Spectrum Data Model <https://www.ivoa.net/documents/SpectrumDM/>`_
+        (SpectrumDM), which says which columns hold the spectrum. A spectrum
+        chart has options such as unit conversion, rest-frame correction and
+        spectral lines. This method shows any table as a spectrum:
+
+        - A table that follows SpectrumDM is shown as it is.
+        - For any other table, Firefly guesses the spectral, flux and error
+          columns from their names (e.g. ``wavelength``, ``flux``, ``error``),
+          like the "interpret tables as spectra" option of Firefly's upload.
+        - Or name the columns yourself with ``spectral_col`` and ``flux_col``
+          (and optionally ``flux_err_col`` and ``redshift``), which works for
+          any column names and takes precedence over the table's own
+          SpectrumDM information, if any.
+
+        The table file isn't changed.
+
+        Parameters
+        ----------
+        file_input : `str` or `file-like object`
+            The table to show. Accepts the same inputs as ``file_input`` of
+            `show_table()`: a local file path, a URL, the name of a file on the
+            server, or a file-like object.
+        spectral_col : `str`, optional
+            Name of the spectral axis column, e.g. wavelength or frequency.
+            Required if ``flux_col`` is given.
+        flux_col : `str`, optional
+            Name of the flux column. Required if ``spectral_col`` is given.
+        flux_err_col : `str` or `tuple` of `str`, optional
+            Name of the column of flux errors, shown as error bars, or a
+            ``(lower, upper)`` pair of column names for asymmetric errors.
+            Requires ``spectral_col`` and ``flux_col``.
+        redshift : `float`, optional
+            Redshift of the target. Firefly offers it in the spectrum chart's
+            options for correcting the spectrum to the rest frame and for
+            placing spectral lines; otherwise you enter it there by hand.
+            Requires ``spectral_col`` and ``flux_col``.
+        meta : `dict`, optional
+            META_INFO for the table search request, as in `show_table()`.
+            The entries this method sets (``DATA_TYPE_HINT``, or ``utype`` and
+            ``tbl.groups`` when columns are named) take precedence over the
+            same keys in it.
+        **kwargs
+            Other parameters of `show_table()`, such as ``tbl_id``, ``title``,
+            ``table_index`` or ``options``.
+
+        Returns
+        -------
+        out : `dict`
+            Status of the request, like {'success': True}.
+
+        Raises
+        ------
+        ValueError
+            If only one of ``spectral_col`` and ``flux_col`` is given, or if
+            ``flux_err_col`` or ``redshift`` is given without them.
+
+        Notes
+        -----
+        - Firefly reads the units of the spectral and flux axes from the
+          columns, so give the columns units (e.g. in the table file's
+          metadata) for the chart to label the axes and convert between units.
+        - The column names Firefly recognizes when guessing are listed in its
+          `SpectrumMetaInspector
+          <https://github.com/Caltech-IPAC/firefly/blob/dev/src/firefly/java/edu/caltech/ipac/table/io/SpectrumMetaInspector.java>`_.
+          If the table isn't recognized as a spectrum, it's shown as a regular
+          table: name its columns instead.
+        """
+        if bool(spectral_col) != bool(flux_col):
+            raise ValueError('spectral_col and flux_col must be given together.')
+        if not spectral_col:
+            if flux_err_col or redshift is not None:
+                # These can only be sent with the column groups, which would replace the table's own SpectrumDM groups
+                raise ValueError('flux_err_col and redshift require spectral_col and flux_col.')
+            # Same as the "interpret tables as spectra" option of Firefly's upload
+            spectrum_meta = {'DATA_TYPE_HINT': 'spectrum'}
+        else:
+            spectrum_meta = {'utype': 'spec:Spectrum',
+                             'tbl.groups': self._spectrum_groups(spectral_col, flux_col, flux_err_col, redshift)}
+
+        return self.show_table(file_input, meta={**(meta or {}), **spectrum_meta}, **kwargs)
+
+    @staticmethod
+    def _spectrum_groups(spectral_col, flux_col, flux_err_col, redshift):
+        """SpectrumDM groups that point at the columns by name, as in a SpectrumDM VOTable."""
+        flux_refs = [{'ref': flux_col, 'utype': 'spec:Spectrum.Data.FluxAxis.Value'}]
+        if isinstance(flux_err_col, (tuple, list)):
+            err_low_col, err_high_col = flux_err_col
+            flux_refs += [{'ref': err_low_col, 'utype': 'spec:Spectrum.Data.FluxAxis.Accuracy.StatErrLow'},
+                          {'ref': err_high_col, 'utype': 'spec:Spectrum.Data.FluxAxis.Accuracy.StatErrHigh'}]
+        elif flux_err_col:
+            flux_refs.append({'ref': flux_err_col, 'utype': 'spec:Spectrum.Data.FluxAxis.Accuracy.StatError'})
+        groups = [
+            {'name': 'SpectralAxis', 'utype': 'spec:Spectrum.Data.SpectralAxis',
+             'columnRefs': [{'ref': spectral_col, 'utype': 'spec:Spectrum.Data.SpectralAxis.Value'}]},
+            {'name': 'FluxAxis', 'utype': 'spec:Spectrum.Data.FluxAxis', 'columnRefs': flux_refs},
+        ]
+        if redshift is not None:
+            groups.append({'name': 'Target', 'utype': 'spec:Spectrum.Target',
+                           'params': [{'name': 'redshift', 'datatype': 'double', 'value': str(redshift),
+                                       'utype': 'spec:Spectrum.Target.Redshift'}]})
+        return groups
+
     def show_xyplot(self, tbl_id, standalone=False, group_id=None, **chart_params):
         """
         Show a XY plot

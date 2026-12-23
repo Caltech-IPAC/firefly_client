@@ -13,5 +13,6 @@ Using firefly_client
    overlaying-regions
    viewing-tables
    charting
+   charting-spectra
    callbacks-extensions
    demo-notebooks
