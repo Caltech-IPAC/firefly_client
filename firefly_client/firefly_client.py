@@ -1281,8 +1281,9 @@ class FireflyClient:
         Raises
         ------
         ValueError
-            If only one of ``spectral_col`` and ``flux_col`` is given, or if
-            ``flux_err_col`` or ``redshift`` is given without them.
+            If only one of ``spectral_col`` and ``flux_col`` is given, if
+            ``flux_err_col`` or ``redshift`` is given without them, or if
+            ``redshift`` isn't a finite number.
 
         Notes
         -----
@@ -1297,6 +1298,14 @@ class FireflyClient:
         """
         if bool(spectral_col) != bool(flux_col):
             raise ValueError('spectral_col and flux_col must be given together.')
+        if redshift is not None:
+            try:
+                redshift = float(redshift)
+            except (TypeError, ValueError):
+                raise ValueError(f'redshift must be a number, not {redshift!r}.') from None
+            # Firefly would offer NaN (e.g. a missing value in a catalog) as a redshift, breaking the chart
+            if not math.isfinite(redshift):
+                raise ValueError(f'redshift must be a finite number, not {redshift}.')
         if not spectral_col:
             if flux_err_col or redshift is not None:
                 # These can only be sent with the column groups, which would replace the table's own SpectrumDM groups

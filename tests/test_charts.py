@@ -102,7 +102,9 @@ def test_show_spectrum_without_columns_payload(fc, kwargs, expected_request):
     # redshift=0 is a real redshift, not a missing one
     ({'redshift': 0},
      spectrum_request([SPECTRAL_AXIS, flux_axis(FLUX_VALUE),
-                       {**TARGET_REDSHIFT, 'params': [{**TARGET_REDSHIFT['params'][0], 'value': '0'}]}])),
+                       {**TARGET_REDSHIFT, 'params': [{**TARGET_REDSHIFT['params'][0], 'value': '0.0'}]}])),
+    # a value castable to float is sent as that float
+    ({'redshift': '0.05'}, spectrum_request([SPECTRAL_AXIS, flux_axis(FLUX_VALUE), TARGET_REDSHIFT])),
     # show_table parameters pass through, and the user's meta is kept alongside the spectrum's
     ({'tbl_id': 'spec', 'title': 'My spectrum', 'meta': {'custom': 'x'}},
      spectrum_request([SPECTRAL_AXIS, flux_axis(FLUX_VALUE)], tbl_id='spec', title='My spectrum', custom='x')),
@@ -114,6 +116,13 @@ def test_show_spectrum_payload(fc, kwargs, expected_request):
     fc.dispatch.assert_called_once_with('table.search', {
         'request': expected_request,
         'options': {'tbl_ui_id': f"{expected_request['tbl_id']}-ui"}})
+
+
+@pytest.mark.parametrize('redshift', [float('nan'), float('inf'), 'abc', [0.05]])
+def test_show_spectrum_invalid_redshift(fc, redshift):
+    with pytest.raises(ValueError):
+        fc.show_spectrum(SPECTRUM_URL, 'wave', 'flux', redshift=redshift)
+    fc.dispatch.assert_not_called()
 
 
 @pytest.mark.parametrize('kwargs', [
