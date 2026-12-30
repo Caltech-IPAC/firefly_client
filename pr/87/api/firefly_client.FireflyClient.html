@@ -52,7 +52,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
   <meta name="docsearch:version" content="" />
-    <meta name="docbuild:last-update" content="Dec 23, 2026"/>
+    <meta name="docbuild:last-update" content="Dec 30, 2026"/>
   
     
     <script src="../_static/searchtools.js"></script>
@@ -2321,8 +2321,9 @@ same keys in it.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt>ValueError</dt><dd><p>If only one of <code class="docutils literal notranslate"><span class="pre">spectral_col</span></code> and <code class="docutils literal notranslate"><span class="pre">flux_col</span></code> is given, or if
-<code class="docutils literal notranslate"><span class="pre">flux_err_col</span></code> or <code class="docutils literal notranslate"><span class="pre">redshift</span></code> is given without them.</p>
+<dt>ValueError</dt><dd><p>If only one of <code class="docutils literal notranslate"><span class="pre">spectral_col</span></code> and <code class="docutils literal notranslate"><span class="pre">flux_col</span></code> is given, if
+<code class="docutils literal notranslate"><span class="pre">flux_err_col</span></code> or <code class="docutils literal notranslate"><span class="pre">redshift</span></code> is given without them, or if
+<code class="docutils literal notranslate"><span class="pre">redshift</span></code> isn’t a finite number.</p>
 </dd>
 </dl>
 </dd>
@@ -2867,7 +2868,7 @@ Event will get called anyway.</p>
 </div>
       
         <div class="footer-item"><p class="last-updated">
-  Last updated on Dec 23, 2026.
+  Last updated on Dec 30, 2026.
   <br/>
 </p></div>
       
